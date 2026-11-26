@@ -338,26 +338,80 @@
       </div>
     </div>
 
-    <!-- 02 NetGuard Lab -->
+    <!-- 02 AI LoP Assistant -->
     <div class="project-row reverse">
       <div class="project-media">
-        <img src="pictures/netguard-lab.png" alt="NetGuard Lab failure test results">
+        <img src="pictures/ai-lop-assistant.png" alt="AI LoP Assistant analytics dashboard">
       </div>
       <div class="project-info">
         <div class="project-num">02</div>
+        <h3 class="project-name">AI LoP Assistant</h3>
+        <p class="project-tagline">Offline AI Agent for Construction Pricing · with L&amp;T</p>
+        <p class="project-desc">
+          Offline desktop AI agent, built with L&amp;T after their procurement team said they priced bills of quantities by hand in Excel, and demonstrated directly to their director. Fine-tuned Qwen3.5 4B with QLoRA (training loss 1.83 &rarr; 0.19) and serves 6 swappable local LLM families through Ollama. RAG over 27 file types with 3 search modes; guardrails only answer above 0.9 confidence. A deterministic 4-factor pricing engine (historical rates, commodity indices, location factors) keeps every price traceable, with a retraining loop from user corrections.
+        </p>
+        <div class="project-stat">Hallucinations cut from 33% to 0% · 94 passing tests</div>
+        <div class="project-tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Electron</span>
+          <span class="tag">QLoRA</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Ollama</span>
+        </div>
+        <a href="https://github.com/Anush2712/ai-lop-assistant" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 03 Enterprise Agentic AI Platform -->
+    <div class="project-row">
+      <div class="project-media">
+        <video src="pictures/copilot.mp4" poster="pictures/copilot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Agentic AI platform architecture"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">03</div>
+        <h3 class="project-name">Enterprise Agentic AI Platform</h3>
+        <p class="project-tagline">HR, IT &amp; Employee Workflow Automation</p>
+        <p class="project-desc">
+          Agentic AI platform on Microsoft Copilot Studio (conversational agents, contextual reasoning and tool-based execution) automating HR, IT support and employee operations. Built Power Automate workflows and a Dataverse data model for leave management, IT ticketing, onboarding and approvals, with role-based access, audit trails and human-in-the-loop controls. Hybrid RAG on Azure AI Search over 150+ enterprise documents, and Microsoft Graph for Microsoft 365 profiles, calendars and Teams/Outlook notifications. Governed across Dev, Test and Prod with DLP policies; evaluation framework of 100+ test scenarios.
+        </p>
+        <div class="project-stat">10+ use cases · 10+ workflows · 8+ Dataverse tables</div>
+        <div class="project-tag-row">
+          <span class="tag">Copilot Studio</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Dataverse</span>
+          <span class="tag">Azure AI Search</span>
+          <span class="tag">Microsoft Graph</span>
+          <span class="tag">ALM / DLP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 NetGuard Lab -->
+    <div class="project-row reverse">
+      <div class="project-media">
+        <video src="pictures/netguard-lab.mp4" poster="pictures/netguard-lab-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NetGuard Lab failure test results"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">04</div>
         <h3 class="project-name">NetGuard Lab</h3>
         <p class="project-tagline">Network Reliability &amp; Failure Testing Lab</p>
         <p class="project-desc">
-          Three real FRRouting routers running OSPF in Docker, broken on purpose to answer one question: when a network fails, how long is traffic down? A 20 ms probe measures every outage, including &ldquo;silent&rdquo; failures where the link stays up but drops every packet. Router configs live in Git as the source of truth, with drift detection and a snapshot &rarr; apply &rarr; health-check &rarr; auto-rollback loop for every change.
+          Learned networking from scratch in under a week, then built a 3-router lab on FRRouting 10.2 running OSPF, wired with veth pairs and a Linux bridge, with 15 automated health checks. A raw-socket ICMP probe pings every 20 ms and measures each outage across 3 failure scenarios, including &ldquo;silent&rdquo; failures where the link stays up but drops every packet. Git is the source of truth, with drift detection and a snapshot &rarr; apply &rarr; health-check &rarr; auto-rollback loop that restored full health 5.5 s after a bad change. Validated on Linux and Windows, which caught and fixed a rollback bug.
         </p>
-        <div class="project-stat">BFD cut silent-failure outages from 35 s to 0.65 s — ~50× faster</div>
+        <div class="project-stat">BFD cut silent-failure recovery from 33.7 s to 0.81 s, over 40× faster</div>
         <div class="project-tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Linux</span>
           <span class="tag">FRRouting</span>
           <span class="tag">OSPF / BFD</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Python</span>
-          <span class="tag">Containerlab</span>
-          <span class="tag">GitOps</span>
+          <span class="tag">GitHub Actions</span>
         </div>
         <a href="https://github.com/Anush2712/netguard-lab" class="project-link" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
@@ -366,13 +420,13 @@
       </div>
     </div>
 
-    <!-- 03 Debi's Anatomy -->
+    <!-- 05 Debi's Anatomy -->
     <div class="project-row">
       <div class="project-media">
         <img src="pictures/debis-anatomy.jpg" alt="Debi's Anatomy 3D atlas">
       </div>
       <div class="project-info">
-        <div class="project-num">03</div>
+        <div class="project-num">05</div>
         <h3 class="project-name">Debi&rsquo;s Anatomy</h3>
         <p class="project-tagline">Bilingual 3D Anatomy Atlas &amp; AI Tutor</p>
         <p class="project-desc">
@@ -394,55 +448,50 @@
       </div>
     </div>
 
-    <!-- 04 AI LoP Assistant -->
+    <!-- 06 Agentic AI Projects -->
     <div class="project-row reverse">
       <div class="project-media">
-        <img src="pictures/ai-lop-assistant.png" alt="AI LoP Assistant analytics dashboard">
+        <video src="pictures/agentic.mp4" poster="pictures/agentic-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prism, ClawBot and OpenClaw agent designs"></video>
       </div>
       <div class="project-info">
-        <div class="project-num">04</div>
-        <h3 class="project-name">AI LoP Assistant</h3>
-        <p class="project-tagline">Offline Pricing Assistant for Quantity Surveyors</p>
+        <div class="project-num">06</div>
+        <h3 class="project-name">Agentic AI Projects</h3>
+        <p class="project-tagline">Prism · ClawBot · OpenClaw</p>
         <p class="project-desc">
-          Desktop app that prices Bill of Quantities items from historical rates, adjusting for commodity-index movement, location labour costs and project constraints &mdash; and classifies messy BOQ descriptions into a 5-level taxonomy. A deterministic, fully tested calculation engine does the maths; a local LLM only writes the explanation, so the AI never invents a number. Runs completely offline with no cloud or API keys, and learns from user corrections.
+          <strong>Prism</strong> (in progress, private): a financial risk platform across fraud detection, NLP on SEC filings, credit risk and market risk, developed with multiple Claude Code subagents coordinated by a lead agent. <strong>ClawBot</strong> (experimental): an LLM agent that turns plain-English commands into tool calls driving a physical VEX ClawBot robot, with a plan-act-observe loop and output checks before any action runs. <strong>OpenClaw</strong>: autonomous agents for systematic trading strategies in the London commodity session.
         </p>
-        <div class="project-stat">Every price fully traceable · 100% offline, no API keys</div>
+        <div class="project-stat">Multi-agent development with Claude Code</div>
         <div class="project-tag-row">
           <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">React</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Ollama</span>
-          <span class="tag">Electron</span>
-          <span class="tag">SQLAlchemy</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag">LLM Tool Calling</span>
+          <span class="tag">Multi-Agent</span>
+          <span class="tag">Robotics</span>
         </div>
-        <a href="https://github.com/Anush2712/ai-lop-assistant" class="project-link" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          View on GitHub
-        </a>
       </div>
     </div>
 
-    <!-- 05 Rizzume -->
+    <!-- 07 Rizzume -->
     <div class="project-row">
       <div class="project-media">
         <img src="pictures/rizzume.png" alt="Rizzume">
       </div>
       <div class="project-info">
-        <div class="project-num">05</div>
+        <div class="project-num">07</div>
         <h3 class="project-name">Rizzume</h3>
         <p class="project-tagline">AI Resume Tailoring Platform</p>
         <p class="project-desc">
-          Chrome MV3 extension that auto-detects LinkedIn job postings and triggers a tailored resume + cover letter pipeline. FastAPI backend integrates FAISS vector search (RAG over resume chunks), LLM-driven bullet rewriting, ATS keyword scoring, and pdflatex compilation. Documented the API contract before implementation so frontend and backend could progress in parallel.
+          Chrome MV3 extension and FastAPI backend that auto-detects LinkedIn job postings and tailors a resume and cover letter, using 4 LLM providers through 1 consistent interface. Every output is grounded in the user&rsquo;s real experience with FAISS vector search (RAG), structured as 7 modules behind REST APIs. Deployed with Docker on AWS (EC2 and S3) through a GitHub Actions CI/CD pipeline running automated tests.
         </p>
         <div class="project-stat">~90% reduction in application turnaround time</div>
         <div class="project-tag-row">
-          <span class="tag">Chrome Extension</span>
+          <span class="tag">Python</span>
           <span class="tag">FastAPI</span>
           <span class="tag">RAG / FAISS</span>
-          <span class="tag">LLM</span>
-          <span class="tag">LaTeX</span>
+          <span class="tag">Chrome MV3</span>
           <span class="tag">Docker</span>
+          <span class="tag">AWS</span>
+          <span class="tag">GitHub Actions</span>
         </div>
         <a href="https://github.com/Anush2712/Rizzume" class="project-link" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
@@ -451,13 +500,60 @@
       </div>
     </div>
 
-    <!-- 06 DublinBusNet -->
+    <!-- 08 CostLens -->
+    <div class="project-row reverse">
+      <div class="project-media">
+        <video src="pictures/costlens.mp4" poster="pictures/costlens-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CostLens data pipeline and metrics"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">08</div>
+        <h3 class="project-name">CostLens</h3>
+        <p class="project-tagline">IT Cost &amp; Cloud FinOps Reporting · Simulated Data</p>
+        <p class="project-desc">
+          Reporting prototype combining 6 data sources (cloud billing, finance, procurement, headcount, portfolio and service tickets) and 120,000 sample and synthetic records, with bronze, silver and gold layers in Microsoft Fabric. Star-schema semantic model for IT total cost of ownership, business-unit showback and unit costs, keeping actuals, forecasts and estimates separate. 18 SQL validation checks flagged 720 data exceptions, including 14% of cloud spend with no owner. Power BI dashboards for 4 business-unit roles. Simulated scope and illustrative results.
+        </p>
+        <div class="project-stat">98.5% reconciliation coverage · designed to cut monthly prep from 75 to 12 min</div>
+        <div class="project-tag-row">
+          <span class="tag">Microsoft Fabric</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 IT Operations Lab -->
+    <div class="project-row">
+      <div class="project-media">
+        <video src="pictures/itops.mp4" poster="pictures/itops-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="IT operations lab summary"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">09</div>
+        <h3 class="project-name">IT Operations Lab</h3>
+        <p class="project-tagline">Device, SaaS &amp; Access Administration · Self-Directed</p>
+        <p class="project-desc">
+          Enrolled a test Mac in mobile device management (MDM) and verified a configuration profile applied. Simulated onboarding for 10 test hires across 2 roles and documented the Google Workspace groups and Slack channels each role needed. Wrote a Python script to audit all 10 access records, flagging both deliberately introduced errors (1 missing and 1 excess membership). Resolved a shared-drive access ticket, verified the fix with the test account and wrote a troubleshooting runbook.
+        </p>
+        <div class="project-stat">10 access records audited · 2 of 2 planted errors caught</div>
+        <div class="project-tag-row">
+          <span class="tag">macOS</span>
+          <span class="tag">MDM</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Slack</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 DublinBusNet -->
     <div class="project-row reverse">
       <div class="project-media">
         <img src="pictures/dublinbusnet.png" alt="DublinBusNet">
       </div>
       <div class="project-info">
-        <div class="project-num">06</div>
+        <div class="project-num">10</div>
         <h3 class="project-name">DublinBusNet</h3>
         <p class="project-tagline">Real-Time Distributed Transit Tracker</p>
         <p class="project-desc">
@@ -479,13 +575,42 @@
       </div>
     </div>
 
-    <!-- 07 Dublin Bikes -->
+    <!-- 11 Taximize -->
     <div class="project-row">
+      <div class="project-media project-media--portrait">
+        <img src="pictures/Taximize.gif" alt="Taximize">
+      </div>
+      <div class="project-info">
+        <div class="project-num">11</div>
+        <h3 class="project-name">Taximize</h3>
+        <p class="project-tagline">Backend Platform · Team Project</p>
+        <p class="project-desc">
+          Microservice-style backend of 8 entity modules with object-oriented design, each layered into model, repository, service, controller and routes. Implemented JWT authentication with access and refresh tokens, PostgreSQL via Sequelize and Redis caching. Built test-first in Jest, with documented practices for CI/CD, security and performance.
+        </p>
+        <div class="project-stat">8 modules × 5 layers · test-driven with Jest</div>
+        <div class="project-tag-row">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express v5</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Jest</span>
+        </div>
+        <a href="https://github.com/matiasenrique/Taximize" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 12 Dublin Bikes -->
+    <div class="project-row reverse">
       <div class="project-media">
         <img src="pictures/Dublin bikes.jpg" alt="Dublin Bikes Forecasting">
       </div>
       <div class="project-info">
-        <div class="project-num">07</div>
+        <div class="project-num">12</div>
         <h3 class="project-name">Dublin Bikes Forecasting</h3>
         <p class="project-tagline">Demand Prediction &amp; Live Dashboard</p>
         <p class="project-desc">
@@ -506,63 +631,59 @@
       </div>
     </div>
 
-    <!-- 08 Taximize -->
-    <div class="project-row reverse">
-      <div class="project-media project-media--portrait">
-        <img src="pictures/Taximize.gif" alt="Taximize">
-      </div>
-      <div class="project-info">
-        <div class="project-num">08</div>
-        <h3 class="project-name">Taximize</h3>
-        <p class="project-tagline">Taxi Demand Operations Platform</p>
-        <p class="project-desc">
-          Cross-functional Agile build of a predictive platform for taxi demand in high-demand zones. Coordinated delivery in JIRA through sprints and retrospectives; contributed to the Python ML model and Flask service layer. Used AI-assisted tooling (Claude, GitHub Copilot) to accelerate prototyping without dropping review quality.
-        </p>
-        <div class="project-stat">Full delivery from requirements to deployment</div>
-        <div class="project-tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">Flask</span>
-          <span class="tag">Agile / JIRA</span>
-          <span class="tag">AI-Assisted Dev</span>
-        </div>
-        <a href="https://github.com/matiasenrique/Taximize" class="project-link" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          View on GitHub
-        </a>
-      </div>
-    </div>
-
-    <!-- 09 Cartesian 3D Printer -->
+    <!-- 13 Business & Finance Analytics -->
     <div class="project-row">
       <div class="project-media">
-        <img src="pictures/3D printer collage.jpg" alt="Cartesian 3D Printer">
+        <video src="pictures/bizfin.mp4" poster="pictures/bizfin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Business and finance analytics highlights"></video>
       </div>
       <div class="project-info">
-        <div class="project-num">09</div>
-        <h3 class="project-name">Cartesian 3D Printer</h3>
-        <p class="project-tagline">Material-Extrusion Concrete Printing · BTech Phase 1</p>
+        <div class="project-num">13</div>
+        <h3 class="project-name">Business &amp; Finance Analytics</h3>
+        <p class="project-tagline">Smart Campus Parking · Financial Modelling · Excel</p>
         <p class="project-desc">
-          Design and development of a material-extrusion Cartesian 3D printer at Amrita Vishwa Vidyapeetham. Researched gantry systems and extrusion mechanisms, engineered a specialised concrete extruder that eliminates air bubbles for smoother material flow, and introduced a novel hexagonal-infill brick — validated through FEM, thermal and structural analysis against conventional methods.
+          Analysed parking across a 38,000+ person campus and presented a costed business case with KPIs to non-technical decision-makers, in writing and in person. Compared Bayer CropScience against the Sensex across 13 financial metrics, applying CAPM to estimate the cost of equity and correcting formula errors in the workbook. Built an interactive Excel sales dashboard over a 2,823-row dataset with a 3-layer architecture, interactive filters and a written findings report.
         </p>
-        <div class="project-stat">May 2022 – Nov 2022 · Amrita Vishwa Vidyapeetham</div>
+        <div class="project-stat">38,000+ person campus · 13 financial metrics · 2,823-row dashboard</div>
         <div class="project-tag-row">
-          <span class="tag">Autodesk Inventor</span>
-          <span class="tag">ANSYS APDL</span>
-          <span class="tag">CATIA V5</span>
-          <span class="tag">Ultimaker CURA</span>
-          <span class="tag">FEA</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">KPIs</span>
+          <span class="tag">CAPM</span>
+          <span class="tag">Financial Modelling</span>
         </div>
       </div>
     </div>
 
-    <!-- 10 Self-Balancing Robot -->
+    <!-- 14 Web Security Practice -->
     <div class="project-row reverse">
+      <div class="project-media">
+        <video src="pictures/websec.mp4" poster="pictures/websec-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Web security practice summary"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">14</div>
+        <h3 class="project-name">Web Security Practice</h3>
+        <p class="project-tagline">Hands-on Labs · Burp Suite · OWASP</p>
+        <p class="project-desc">
+          Practised web security in hands-on labs on TryHackMe, PortSwigger Web Security Academy and OWASP Juice Shop, using Burp Suite to intercept and analyse web traffic. Investigated SQL injection and cross-site scripting (XSS) in OWASP WebGoat, and ran a security review of 3 vulnerability types on my own AI application.
+        </p>
+        <div class="project-stat">Preparing for CompTIA Security+</div>
+        <div class="project-tag-row">
+          <span class="tag">Burp Suite</span>
+          <span class="tag">OWASP</span>
+          <span class="tag">TryHackMe</span>
+          <span class="tag">PortSwigger</span>
+          <span class="tag">SQLi / XSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Self-Balancing Robot -->
+    <div class="project-row">
       <div class="project-media project-media--portrait">
         <img src="pictures/Self-Balancing Robot.jpeg" alt="Self-Balancing Robot">
       </div>
       <div class="project-info">
-        <div class="project-num">10</div>
+        <div class="project-num">15</div>
         <h3 class="project-name">Self-Balancing Robot</h3>
         <p class="project-tagline">Two-Wheeled Robot for Uneven Terrain · BTech Phase 2</p>
         <p class="project-desc">
@@ -576,6 +697,30 @@
           <span class="tag">Fusion 360</span>
           <span class="tag">3D Printing</span>
           <span class="tag">Electronics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 Cartesian 3D Printer -->
+    <div class="project-row reverse">
+      <div class="project-media">
+        <img src="pictures/3D printer collage.jpg" alt="Cartesian 3D Printer">
+      </div>
+      <div class="project-info">
+        <div class="project-num">16</div>
+        <h3 class="project-name">Concrete 3D Printer &amp; SAE Motorsport</h3>
+        <p class="project-tagline">Engineering Builds · BTech</p>
+        <p class="project-desc">
+          Led a team of 4 over 6 months to design and build a material-extrusion Cartesian 3D printer for concrete construction at Amrita Vishwa Vidyapeetham. Engineered a concrete extruder that eliminates air bubbles for smoother flow and introduced a hexagonal-infill brick, validated with structural and thermal analysis in ANSYS against conventional methods. Also designed chassis and electronics for 2 student racing vehicles with the Supra SAE and BAJA SAE teams.
+        </p>
+        <div class="project-stat">Team of 4 · 6 months · 2 SAE racing vehicles</div>
+        <div class="project-tag-row">
+          <span class="tag">ANSYS</span>
+          <span class="tag">Autodesk Inventor</span>
+          <span class="tag">CATIA V5</span>
+          <span class="tag">FEA</span>
+          <span class="tag">Ultimaker CURA</span>
+          <span class="tag">SAE Motorsport</span>
         </div>
       </div>
     </div>

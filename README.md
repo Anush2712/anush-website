@@ -9,73 +9,139 @@ Live: **https://anush2712.github.io/anush-website/**
 ## Projects
 
 ### 01 — EMEA Guard · Data Governance & Regulatory Control Platform
-Simulates a multinational bank's EMEA Data Governance platform across ten jurisdictions. One API call runs an access request through RBAC validation, approval checks and 20 configurable governance rules, raises de-duplicated compliance gaps, routes them to the accountable owner with an SLA deadline, and writes a hash-chained audit entry.
+Simulates the internal platform a multinational bank’s EMEA Data Governance team would use across ten jurisdictions. One API call takes an access request (e.g. an employee in Germany requesting customer data held in Ireland) through RBAC validation, approval checks and 20 configurable governance rules, then raises de-duplicated compliance gaps, routes them to the accountable owner with an SLA deadline, and writes a hash-chained audit entry. Every decision stores its full rule trace so it can be explained after the fact.
 
 - **Stack:** Python, FastAPI, PostgreSQL, React, TypeScript, Docker, GitHub Actions
-- **Scale:** 10 jurisdictions · 71 regulatory requirements · 604 automated control assessments
-- **Live:** [anush2712.github.io/emea-guard](https://anush2712.github.io/emea-guard/) · **Repo:** [Anush2712/emea-guard](https://github.com/Anush2712/emea-guard)
+- **Highlight:** 10 jurisdictions · 71 regulatory requirements · 604 automated control assessments
+- **Live demo:** https://anush2712.github.io/emea-guard/
+- **GitHub:** https://github.com/Anush2712/emea-guard
 
 ---
 
-### 02 — NetGuard Lab · Network Reliability & Failure Testing Lab
-Three FRRouting routers running OSPF in Docker, broken on purpose to measure how long traffic is down, including silent failures. Git-backed router configs with drift detection and a snapshot → apply → health-check → auto-rollback loop.
+### 02 — AI LoP Assistant · Offline AI Agent for Construction Pricing · with L&T
+Offline desktop AI agent, built with L&T after their procurement team said they priced bills of quantities by hand in Excel, and demonstrated directly to their director. Fine-tuned Qwen3.5 4B with QLoRA (training loss 1.83 → 0.19) and serves 6 swappable local LLM families through Ollama. RAG over 27 file types with 3 search modes; guardrails only answer above 0.9 confidence. A deterministic 4-factor pricing engine (historical rates, commodity indices, location factors) keeps every price traceable, with a retraining loop from user corrections.
 
-- **Stack:** FRRouting, OSPF / BFD, Docker, Python, Containerlab
-- **Impact:** BFD cut silent-failure outages from 35 s to 0.65 s (~50× faster)
-- **Repo:** [Anush2712/netguard-lab](https://github.com/Anush2712/netguard-lab)
+- **Stack:** Python, FastAPI, React, TypeScript, Electron, QLoRA, RAG, Ollama
+- **Highlight:** Hallucinations cut from 33% to 0% · 94 passing tests
+- **GitHub:** https://github.com/Anush2712/ai-lop-assistant
 
 ---
 
-### 03 — Debi's Anatomy · Bilingual 3D Anatomy Atlas & AI Tutor
-Interactive female/male 3D anatomy atlas (three.js) with a fully local English/Czech RAG tutor that cites textbook pages, generates memory aids and quizzes.
+### 03 — Enterprise Agentic AI Platform · HR, IT & Employee Workflow Automation
+Agentic AI platform on Microsoft Copilot Studio (conversational agents, contextual reasoning and tool-based execution) automating HR, IT support and employee operations. Built Power Automate workflows and a Dataverse data model for leave management, IT ticketing, onboarding and approvals, with role-based access, audit trails and human-in-the-loop controls. Hybrid RAG on Azure AI Search over 150+ enterprise documents, and Microsoft Graph for Microsoft 365 profiles, calendars and Teams/Outlook notifications. Governed across Dev, Test and Prod with DLP policies; evaluation framework of 100+ test scenarios.
+
+- **Stack:** Copilot Studio, Power Automate, Dataverse, Azure AI Search, Microsoft Graph, ALM / DLP
+- **Highlight:** 10+ use cases · 10+ workflows · 8+ Dataverse tables
+
+---
+
+### 04 — NetGuard Lab · Network Reliability & Failure Testing Lab
+Learned networking from scratch in under a week, then built a 3-router lab on FRRouting 10.2 running OSPF, wired with veth pairs and a Linux bridge, with 15 automated health checks. A raw-socket ICMP probe pings every 20 ms and measures each outage across 3 failure scenarios, including “silent” failures where the link stays up but drops every packet. Git is the source of truth, with drift detection and a snapshot → apply → health-check → auto-rollback loop that restored full health 5.5 s after a bad change. Validated on Linux and Windows, which caught and fixed a rollback bug.
+
+- **Stack:** Python, Docker, Linux, FRRouting, OSPF / BFD, GitHub Actions
+- **Highlight:** BFD cut silent-failure recovery from 33.7 s to 0.81 s, over 40× faster
+- **GitHub:** https://github.com/Anush2712/netguard-lab
+
+---
+
+### 05 — Debi’s Anatomy · Bilingual 3D Anatomy Atlas & AI Tutor
+Interactive female/male 3D anatomy atlas built with three.js — orbit, isolate, toggle 15 body systems and explode the model into a selectable inventory of 3,000+ meshes. A fully local RAG tutor (Ollama) answers in English or Czech, grounded in the source textbook with page-level citations, memory aids and quizzes. Hybrid search plus a Czech–Latin term glossary lifted Czech retrieval from 1/4 to 4/4.
 
 - **Stack:** React, three.js, RAG, Ollama, Node.js, Vite
-- **Impact:** Retrieval eval 8/8 gold pages, MRR 0.26 → 0.76
-- **Repo:** [Anush2712/debis-anatomy](https://github.com/Anush2712/debis-anatomy)
+- **Highlight:** Retrieval eval: 8/8 gold pages · MRR 0.26 → 0.76
+- **GitHub:** https://github.com/Anush2712/debis-anatomy
 
 ---
 
-### 04 — AI LoP Assistant · Offline Pricing Assistant for Quantity Surveyors
-Offline desktop app that prices BOQ items from historical rates (time, location and project-constraint factors) and classifies BOQ descriptions into a 5-level taxonomy. A deterministic engine does the maths; a local LLM only writes the explanation.
+### 06 — Agentic AI Projects · Prism · ClawBot · OpenClaw
+Prism (in progress, private): a financial risk platform across fraud detection, NLP on SEC filings, credit risk and market risk, developed with multiple Claude Code subagents coordinated by a lead agent. ClawBot (experimental): an LLM agent that turns plain-English commands into tool calls driving a physical VEX ClawBot robot, with a plan-act-observe loop and output checks before any action runs. OpenClaw: autonomous agents for systematic trading strategies in the London commodity session.
 
-- **Stack:** Python, FastAPI, React, TypeScript, Ollama, Electron
-- **Repo:** [Anush2712/ai-lop-assistant](https://github.com/Anush2712/ai-lop-assistant)
-
----
-
-### 05 — Rizzume · AI Resume Tailoring Platform
-Chrome MV3 extension that auto-detects LinkedIn job postings and triggers a tailored resume + cover letter pipeline. FastAPI backend integrates FAISS vector search (RAG over resume chunks), LLM-driven bullet rewriting, ATS keyword scoring, and pdflatex compilation. Documented the API contract before implementation so frontend and backend could progress in parallel.
-
-- **Stack:** Chrome Extension, FastAPI, RAG / FAISS, LLM, LaTeX, Docker
-- **Impact:** ~90% reduction in application turnaround time
-- **Repo:** [Anush2712/Rizzume](https://github.com/Anush2712/Rizzume)
+- **Stack:** Python, Claude Code, LLM Tool Calling, Multi-Agent, Robotics
+- **Highlight:** Multi-agent development with Claude Code
 
 ---
 
-### 06 — DublinBusNet · Real-Time Distributed Transit Tracker
-Microservices system tracking Dublin Bus in real time. Python ingestion service polls GTFS-RT feeds every 30 s and writes to Redis; TypeScript/Express backend serves the REST API; React + MapLibre frontend renders live bus positions on a map. Built as UCD COMP41720 Distributed Systems capstone demonstrating fault tolerance and async communication patterns.
+### 07 — Rizzume · AI Resume Tailoring Platform
+Chrome MV3 extension and FastAPI backend that auto-detects LinkedIn job postings and tailors a resume and cover letter, using 4 LLM providers through 1 consistent interface. Every output is grounded in the user’s real experience with FAISS vector search (RAG), structured as 7 modules behind REST APIs. Deployed with Docker on AWS (EC2 and S3) through a GitHub Actions CI/CD pipeline running automated tests.
 
-- **Stack:** Python, TypeScript, GTFS-RT, Redis, React, MapLibre, Docker
-- **Role:** Team project — capstone for COMP41720 Distributed Systems
-- **Repo:** [frederick2003/DublinBusNet](https://github.com/frederick2003/DublinBusNet-A-Distributed-Real-Time-Public-Transport-Tracker)
-
----
-
-### 07 — Dublin Bikes Forecasting · Demand Prediction & Live Dashboard
-Production demand-forecasting service for Dublin Bikes. Built a Python ingestion pipeline over the live JCDecaux API, engineered features for weather and public holidays, and trained regression models achieving R² ≈ 0.99 on hold-out data. Deployed behind a Flask endpoint with weekly stakeholder accuracy reporting.
-
-- **Stack:** Python, Pandas, scikit-learn, Flask, Time-Series forecasting
-- **Impact:** R² ≈ 0.99 on hold-out test data
-- **Repo:** [xiaoxiajin/Dublin_Bikes](https://github.com/xiaoxiajin/Dublin_Bikes)
+- **Stack:** Python, FastAPI, RAG / FAISS, Chrome MV3, Docker, AWS, GitHub Actions
+- **Highlight:** ~90% reduction in application turnaround time
+- **GitHub:** https://github.com/Anush2712/Rizzume
 
 ---
 
-### 08 — Taximize · Taxi Demand Operations Platform
-Cross-functional Agile build of a predictive platform for taxi demand in high-demand zones. Coordinated delivery in JIRA through sprints and retrospectives; contributed to the Python ML model and Flask service layer. Used AI-assisted tooling (Claude, GitHub Copilot) to accelerate prototyping without dropping review quality.
+### 08 — CostLens · IT Cost & Cloud FinOps Reporting · Simulated Data
+Reporting prototype combining 6 data sources (cloud billing, finance, procurement, headcount, portfolio and service tickets) and 120,000 sample and synthetic records, with bronze, silver and gold layers in Microsoft Fabric. Star-schema semantic model for IT total cost of ownership, business-unit showback and unit costs, keeping actuals, forecasts and estimates separate. 18 SQL validation checks flagged 720 data exceptions, including 14% of cloud spend with no owner. Power BI dashboards for 4 business-unit roles. Simulated scope and illustrative results.
 
-- **Stack:** Python, scikit-learn, Flask, Agile / JIRA
-- **Impact:** Full delivery from requirements to deployment
-- **Repo:** [matiasenrique/Taximize](https://github.com/matiasenrique/Taximize)
+- **Stack:** Microsoft Fabric, Power BI, DAX, Power Query, SQL, Python
+- **Highlight:** 98.5% reconciliation coverage · designed to cut monthly prep from 75 to 12 min
+
+---
+
+### 09 — IT Operations Lab · Device, SaaS & Access Administration · Self-Directed
+Enrolled a test Mac in mobile device management (MDM) and verified a configuration profile applied. Simulated onboarding for 10 test hires across 2 roles and documented the Google Workspace groups and Slack channels each role needed. Wrote a Python script to audit all 10 access records, flagging both deliberately introduced errors (1 missing and 1 excess membership). Resolved a shared-drive access ticket, verified the fix with the test account and wrote a troubleshooting runbook.
+
+- **Stack:** macOS, MDM, Google Workspace, Slack, Python
+- **Highlight:** 10 access records audited · 2 of 2 planted errors caught
+
+---
+
+### 10 — DublinBusNet · Real-Time Distributed Transit Tracker
+Microservices system tracking Dublin Bus in real time. Python ingestion polls GTFS-RT feeds every 30 s and writes to Redis; TypeScript/Express backend serves the REST API; React + MapLibre frontend renders live bus positions. Built as UCD Distributed Systems capstone demonstrating fault tolerance and async communication.
+
+- **Stack:** Python, TypeScript, GTFS-RT, Redis, React, Docker
+- **Highlight:** Team project · COMP41720 Distributed Systems capstone
+- **GitHub:** https://github.com/frederick2003/DublinBusNet-A-Distributed-Real-Time-Public-Transport-Tracker
+
+---
+
+### 11 — Taximize · Backend Platform · Team Project
+Microservice-style backend of 8 entity modules with object-oriented design, each layered into model, repository, service, controller and routes. Implemented JWT authentication with access and refresh tokens, PostgreSQL via Sequelize and Redis caching. Built test-first in Jest, with documented practices for CI/CD, security and performance.
+
+- **Stack:** TypeScript, Node.js, Express v5, PostgreSQL, Redis, JWT, Jest
+- **Highlight:** 8 modules × 5 layers · test-driven with Jest
+- **GitHub:** https://github.com/matiasenrique/Taximize
+
+---
+
+### 12 — Dublin Bikes Forecasting · Demand Prediction & Live Dashboard
+Production demand-forecasting service for Dublin Bikes. Python ingestion pipeline over the live API, feature engineering for weather and public holidays, regression models tuned to R² ≈ 0.99 on hold-out data, deployed behind a Flask endpoint with weekly stakeholder accuracy reporting.
+
+- **Stack:** Python, Pandas, scikit-learn, Flask, Time-Series
+- **Highlight:** R² ≈ 0.99 on hold-out test data
+- **GitHub:** https://github.com/xiaoxiajin/Dublin_Bikes
+
+---
+
+### 13 — Business & Finance Analytics · Smart Campus Parking · Financial Modelling · Excel
+Analysed parking across a 38,000+ person campus and presented a costed business case with KPIs to non-technical decision-makers, in writing and in person. Compared Bayer CropScience against the Sensex across 13 financial metrics, applying CAPM to estimate the cost of equity and correcting formula errors in the workbook. Built an interactive Excel sales dashboard over a 2,823-row dataset with a 3-layer architecture, interactive filters and a written findings report.
+
+- **Stack:** Excel, Power BI, KPIs, CAPM, Financial Modelling
+- **Highlight:** 38,000+ person campus · 13 financial metrics · 2,823-row dashboard
+
+---
+
+### 14 — Web Security Practice · Hands-on Labs · Burp Suite · OWASP
+Practised web security in hands-on labs on TryHackMe, PortSwigger Web Security Academy and OWASP Juice Shop, using Burp Suite to intercept and analyse web traffic. Investigated SQL injection and cross-site scripting (XSS) in OWASP WebGoat, and ran a security review of 3 vulnerability types on my own AI application.
+
+- **Stack:** Burp Suite, OWASP, TryHackMe, PortSwigger, SQLi / XSS
+- **Highlight:** Preparing for CompTIA Security+
+
+---
+
+### 15 — Self-Balancing Robot · Two-Wheeled Robot for Uneven Terrain · BTech Phase 2
+Two-wheeled double-inverted-pendulum robot engineered for agricultural operations. Modelled with Lagrangian dynamics and a state-space model in MATLAB Simulink; tuned PID and LQR controllers via pole placement; fabricated parts by 3D printing and integrated the full electronics, motors and motor drivers. Added a kinematically designed 4-claw gripper for handling fruit, and simulated the working prototype on uneven ground.
+
+- **Stack:** MATLAB Simulink, Control Systems, LQR / PID, Fusion 360, 3D Printing, Electronics
+- **Highlight:** Nominated for Best Project — Engineering Thesis
+
+---
+
+### 16 — Concrete 3D Printer & SAE Motorsport · Engineering Builds · BTech
+Led a team of 4 over 6 months to design and build a material-extrusion Cartesian 3D printer for concrete construction at Amrita Vishwa Vidyapeetham. Engineered a concrete extruder that eliminates air bubbles for smoother flow and introduced a hexagonal-infill brick, validated with structural and thermal analysis in ANSYS against conventional methods. Also designed chassis and electronics for 2 student racing vehicles with the Supra SAE and BAJA SAE teams.
+
+- **Stack:** ANSYS, Autodesk Inventor, CATIA V5, FEA, Ultimaker CURA, SAE Motorsport
+- **Highlight:** Team of 4 · 6 months · 2 SAE racing vehicles
 
 ---
 
