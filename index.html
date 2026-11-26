@@ -305,13 +305,131 @@
       <div class="section-label">Projects</div>
     </div>
 
-    <!-- 01 Rizzume -->
+    <!-- 01 EMEA Guard -->
+    <div class="project-row">
+      <div class="project-media">
+        <video src="pictures/emea-guard-demo.mp4" poster="pictures/emea-guard-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="EMEA Guard demo"></video>
+      </div>
+      <div class="project-info">
+        <div class="project-num">01</div>
+        <h3 class="project-name">EMEA Guard</h3>
+        <p class="project-tagline">Data Governance &amp; Regulatory Control Platform</p>
+        <p class="project-desc">
+          Simulates the internal platform a multinational bank&rsquo;s EMEA Data Governance team would use across ten jurisdictions. One API call takes an access request (e.g. an employee in Germany requesting customer data held in Ireland) through RBAC validation, approval checks and 20 configurable governance rules, then raises de-duplicated compliance gaps, routes them to the accountable owner with an SLA deadline, and writes a hash-chained audit entry. Every decision stores its full rule trace so it can be explained after the fact.
+        </p>
+        <div class="project-stat">10 jurisdictions · 71 regulatory requirements · 604 automated control assessments</div>
+        <div class="project-tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Docker</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+        <a href="https://anush2712.github.io/emea-guard/" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          Live demo
+        </a>
+        <a href="https://github.com/Anush2712/emea-guard" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 02 NetGuard Lab -->
+    <div class="project-row reverse">
+      <div class="project-media">
+        <img src="pictures/netguard-lab.png" alt="NetGuard Lab failure test results">
+      </div>
+      <div class="project-info">
+        <div class="project-num">02</div>
+        <h3 class="project-name">NetGuard Lab</h3>
+        <p class="project-tagline">Network Reliability &amp; Failure Testing Lab</p>
+        <p class="project-desc">
+          Three real FRRouting routers running OSPF in Docker, broken on purpose to answer one question: when a network fails, how long is traffic down? A 20 ms probe measures every outage, including &ldquo;silent&rdquo; failures where the link stays up but drops every packet. Router configs live in Git as the source of truth, with drift detection and a snapshot &rarr; apply &rarr; health-check &rarr; auto-rollback loop for every change.
+        </p>
+        <div class="project-stat">BFD cut silent-failure outages from 35 s to 0.65 s — ~50× faster</div>
+        <div class="project-tag-row">
+          <span class="tag">FRRouting</span>
+          <span class="tag">OSPF / BFD</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Python</span>
+          <span class="tag">Containerlab</span>
+          <span class="tag">GitOps</span>
+        </div>
+        <a href="https://github.com/Anush2712/netguard-lab" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 03 Debi's Anatomy -->
+    <div class="project-row">
+      <div class="project-media">
+        <img src="pictures/debis-anatomy.jpg" alt="Debi's Anatomy 3D atlas">
+      </div>
+      <div class="project-info">
+        <div class="project-num">03</div>
+        <h3 class="project-name">Debi&rsquo;s Anatomy</h3>
+        <p class="project-tagline">Bilingual 3D Anatomy Atlas &amp; AI Tutor</p>
+        <p class="project-desc">
+          Interactive female/male 3D anatomy atlas built with three.js &mdash; orbit, isolate, toggle 15 body systems and explode the model into a selectable inventory of 3,000+ meshes. A fully local RAG tutor (Ollama) answers in English or Czech, grounded in the source textbook with page-level citations, memory aids and quizzes. Hybrid search plus a Czech&ndash;Latin term glossary lifted Czech retrieval from 1/4 to 4/4.
+        </p>
+        <div class="project-stat">Retrieval eval: 8/8 gold pages · MRR 0.26 → 0.76</div>
+        <div class="project-tag-row">
+          <span class="tag">React</span>
+          <span class="tag">three.js</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Vite</span>
+        </div>
+        <a href="https://github.com/Anush2712/debis-anatomy" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 04 AI LoP Assistant -->
+    <div class="project-row reverse">
+      <div class="project-media">
+        <img src="pictures/ai-lop-assistant.png" alt="AI LoP Assistant analytics dashboard">
+      </div>
+      <div class="project-info">
+        <div class="project-num">04</div>
+        <h3 class="project-name">AI LoP Assistant</h3>
+        <p class="project-tagline">Offline Pricing Assistant for Quantity Surveyors</p>
+        <p class="project-desc">
+          Desktop app that prices Bill of Quantities items from historical rates, adjusting for commodity-index movement, location labour costs and project constraints &mdash; and classifies messy BOQ descriptions into a 5-level taxonomy. A deterministic, fully tested calculation engine does the maths; a local LLM only writes the explanation, so the AI never invents a number. Runs completely offline with no cloud or API keys, and learns from user corrections.
+        </p>
+        <div class="project-stat">Every price fully traceable · 100% offline, no API keys</div>
+        <div class="project-tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Electron</span>
+          <span class="tag">SQLAlchemy</span>
+        </div>
+        <a href="https://github.com/Anush2712/ai-lop-assistant" class="project-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- 05 Rizzume -->
     <div class="project-row">
       <div class="project-media">
         <img src="pictures/rizzume.png" alt="Rizzume">
       </div>
       <div class="project-info">
-        <div class="project-num">01</div>
+        <div class="project-num">05</div>
         <h3 class="project-name">Rizzume</h3>
         <p class="project-tagline">AI Resume Tailoring Platform</p>
         <p class="project-desc">
@@ -333,13 +451,13 @@
       </div>
     </div>
 
-    <!-- 02 DublinBusNet -->
+    <!-- 06 DublinBusNet -->
     <div class="project-row reverse">
       <div class="project-media">
         <img src="pictures/dublinbusnet.png" alt="DublinBusNet">
       </div>
       <div class="project-info">
-        <div class="project-num">02</div>
+        <div class="project-num">06</div>
         <h3 class="project-name">DublinBusNet</h3>
         <p class="project-tagline">Real-Time Distributed Transit Tracker</p>
         <p class="project-desc">
@@ -361,13 +479,13 @@
       </div>
     </div>
 
-    <!-- 03 Dublin Bikes -->
+    <!-- 07 Dublin Bikes -->
     <div class="project-row">
       <div class="project-media">
         <img src="pictures/Dublin bikes.jpg" alt="Dublin Bikes Forecasting">
       </div>
       <div class="project-info">
-        <div class="project-num">03</div>
+        <div class="project-num">07</div>
         <h3 class="project-name">Dublin Bikes Forecasting</h3>
         <p class="project-tagline">Demand Prediction &amp; Live Dashboard</p>
         <p class="project-desc">
@@ -388,13 +506,13 @@
       </div>
     </div>
 
-    <!-- 04 Taximize -->
+    <!-- 08 Taximize -->
     <div class="project-row reverse">
       <div class="project-media project-media--portrait">
         <img src="pictures/Taximize.gif" alt="Taximize">
       </div>
       <div class="project-info">
-        <div class="project-num">04</div>
+        <div class="project-num">08</div>
         <h3 class="project-name">Taximize</h3>
         <p class="project-tagline">Taxi Demand Operations Platform</p>
         <p class="project-desc">
@@ -415,13 +533,13 @@
       </div>
     </div>
 
-    <!-- 05 Cartesian 3D Printer -->
+    <!-- 09 Cartesian 3D Printer -->
     <div class="project-row">
       <div class="project-media">
         <img src="pictures/3D printer collage.jpg" alt="Cartesian 3D Printer">
       </div>
       <div class="project-info">
-        <div class="project-num">05</div>
+        <div class="project-num">09</div>
         <h3 class="project-name">Cartesian 3D Printer</h3>
         <p class="project-tagline">Material-Extrusion Concrete Printing · BTech Phase 1</p>
         <p class="project-desc">
@@ -438,13 +556,13 @@
       </div>
     </div>
 
-    <!-- 06 Self-Balancing Robot -->
+    <!-- 10 Self-Balancing Robot -->
     <div class="project-row reverse">
       <div class="project-media project-media--portrait">
         <img src="pictures/Self-Balancing Robot.jpeg" alt="Self-Balancing Robot">
       </div>
       <div class="project-info">
-        <div class="project-num">06</div>
+        <div class="project-num">10</div>
         <h3 class="project-name">Self-Balancing Robot</h3>
         <p class="project-tagline">Two-Wheeled Robot for Uneven Terrain · BTech Phase 2</p>
         <p class="project-desc">
