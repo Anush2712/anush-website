@@ -513,7 +513,19 @@
   }
 
   /* ── BOOT ────────────────────────────────────────────────── */
+  // Respect reduced-motion: stop looping project videos and show their poster
+  function initProjectVideos() {
+    if (!prefersReduced) return;
+    document.querySelectorAll('.project-media video').forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.load(); // reset so the poster (final frame) shows, not the blank first frame
+    });
+  }
+
   function boot() {
+    initProjectVideos();
+
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
       console.warn('[portfolio] GSAP not loaded — animations disabled.');
       document.documentElement.classList.add('no-anim');
