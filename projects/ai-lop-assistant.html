@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI LoP Assistant — README · Anush Choudhary</title>
+  <meta name="description" content="README for AI LoP Assistant, a project by Anush Choudhary. The source code is private." />
+  <script>try{var th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="readme.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html#work">&larr; Back to projects</a>
+      <span class="badge">README &middot; source code private</span>
+    </div>
+    <article class="md">
+<h1>AI LoP Assistant</h1>
+<p>A desktop application for Quantity Surveyors that runs <strong>completely offline</strong>.</p>
+<p>It does two jobs:</p>
+<ol>
+<li><strong>Prices BOQ items.</strong> Give it a description of a construction item and it works out what
+   that item should cost today, based on what similar work actually cost in the past.</li>
+<li><strong>Tidies up BOQ spreadsheets.</strong> It takes messy item descriptions and splits them into
+   neat, structured columns.</li>
+</ol>
+<p>There is no cloud service, no tracking, and no API keys. Everything runs on your own
+machine.</p>
+<h3>How the pricing works</h3>
+<p>The app takes a price you paid before and adjusts it for three things: how prices have
+moved since, where the new job is, and how difficult that job is.</p>
+<pre><code>Latest Unit Price  =  Past Unit Rate  ×  Time Factor  ×  Location Factor  ×  Project Constraint Factor
+      (LUP)              (PUR)              (TF)              (LF)                    (PCF)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>What it means</th>
+<th>How it is worked out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PUR</strong></td>
+<td>What this item cost on a past job</td>
+<td>Looked up from your historical data</td>
+</tr>
+<tr>
+<td><strong>TF</strong></td>
+<td>How much material prices have moved since then</td>
+<td>Today's commodity index ÷ the index back then</td>
+</tr>
+<tr>
+<td><strong>LF</strong></td>
+<td>Whether labour costs more or less in the new location</td>
+<td>Labour cost there ÷ labour cost at the reference site</td>
+</tr>
+<tr>
+<td><strong>PCF</strong></td>
+<td>How much harder this particular job is</td>
+<td>Accessibility × Risk × Complexity × Safety</td>
+</tr>
+</tbody>
+</table>
+<p>Every number is shown to you, so you can always explain where a price came from.</p>
+<h3>What the AI actually does</h3>
+<p>The app uses AI, but not for the maths. This distinction matters:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+<th>How it is done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calculation engine</strong></td>
+<td>Works out the price</td>
+<td>Ordinary code. Same input always gives the same answer, and it is fully tested.</td>
+</tr>
+<tr>
+<td><strong>Local AI model</strong></td>
+<td>Writes the explanation in plain English</td>
+<td>Ollama, running on your machine. You pick the model in Settings.</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>Finds the right historical records</td>
+<td>Keyword search combined with meaning-based search</td>
+</tr>
+<tr>
+<td><strong>Learning loop</strong></td>
+<td>Gets better over time</td>
+<td>When you correct an estimate, that correction is saved and can be used to retrain the model</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The AI never makes up a number.</strong> Every figure comes from the calculation engine and the
+database; the model only puts them into sentences.</p>
+<p>And the AI is optional. Without Ollama installed, the app still does everything — it just
+writes its explanations from built-in templates instead. That is also the mode all the tests
+run in.</p>
+<h2>Getting started</h2>
+<h3>Step 1 — set it up (once)</h3>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+</code></pre>
+<p>This creates a Python environment, installs everything the backend and frontend need, and
+builds the interface. It takes a few minutes the first time.</p>
+<h3>Step 2 — run it</h3>
+<pre><code class="language-powershell">scripts\start.bat
+</code></pre>
+<p>This starts the backend on <code>http://127.0.0.1:8177</code> and opens the app in its own window.
+To stop it again, run <code>scripts\stop.ps1</code>.</p>
+<h3>Step 3 — add the local AI (optional, but worth it)</h3>
+<p>The app works without this. Adding it means the explanations are written in natural
+language instead of from templates.</p>
+<pre><code class="language-powershell">winget install Ollama.Ollama
+ollama pull qwen3:4b            # the main model — or gemma3:4b, llama3.2, mistral, phi4-mini
+ollama pull nomic-embed-text    # makes search noticeably better
+</code></pre>
+<p>Then open <strong>Settings</strong> in the app, pick your model, and click <strong>Rebuild index</strong>. That last
+step re-reads your data using the better search model.</p>
+<p>Ollama uses your graphics card automatically if you have one, and falls back to the
+processor if you do not.</p>
+<h3>Try these in chat</h3>
+<ul>
+<li><em>Estimate RCC M30 grade concrete per cubic metre in Mumbai</em></li>
+<li><em>Price TMT steel Fe500D per tonne in Mumbai for a congested urban site</em>  (auto-applies the constraint preset)</li>
+<li><em>Show the cement index trend</em> · <em>labour trend in Chennai</em> · <em>inflation trend</em></li>
+<li><em>Search the knowledge base for the estimation methodology</em></li>
+</ul>
+<h2>Building a Windows installer</h2>
+<p>To produce a <code>.exe</code> you can give to someone else:</p>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
+</code></pre>
+<p>The result appears at <code>desktop\dist\AI-LoP-Assistant-Setup-1.0.0.exe</code>.</p>
+<p>The script bundles the Python backend into a single executable, builds the interface, and
+wraps both in a standard Windows installer with desktop and Start-menu shortcuts. Each
+user's data is kept in their own folder at <code>%APPDATA%/ai-lop-assistant/data</code>.</p>
+<p>Ollama is <strong>not</strong> included in the installer, because it is a separate system service and
+1–4 GB in size. If the person installing this also installs Ollama, the app finds it
+automatically.</p>
+<h2>Repository layout</h2>
+<pre><code>├── backend/                 Python 3.12 + FastAPI + SQLAlchemy + SQLite
+│   ├── run.py               entrypoint (port 8177)
+│   ├── ailop.spec           PyInstaller spec
+│   └── app/
+│       ├── config.py        settings — env prefix AILOP_ (AILOP_DATA_DIR, AILOP_PORT, AILOP_OLLAMA_URL…)
+│       ├── db/              models.py (20 tables) · seed.py (demo dataset) · database.py
+│       ├── api/             chat · estimates · imports · knowledge · boq · data · charts · settings
+│       ├── services/
+│       │   ├── estimation/  engine.py · matcher.py · commodity_map.py
+│       │   ├── llm/         ollama_client.py · orchestrator.py (SSE chat pipeline)
+│       │   ├── rag/         embeddings.py · vector_store.py · retriever.py
+│       │   ├── ingest/      parsers.py (xlsx/csv/pdf/docx/txt, optional OCR) · importer.py
+│       │   └── boq/         taxonomy.py · columns.py · classifier.py · runner.py · excel.py
+│       ├── tests/           94 tests — engine, matching, mapping, importer, BOQ, API + SSE
+│       └── eval/            measurement harness — see &quot;Measured performance&quot; below
+├── frontend/                React 18 + TS + Vite + Tailwind 3.4
+│   └── src/
+│       ├── index.css        the design system — every UI primitive lives here
+│       ├── components/      chat · estimator · boq · knowledge · data · analytics · settings
+│       └── components/ui/   Prism (WebGL backdrop) · AppBackground · CountUp · TiltCard · Markdown
+├── desktop/                 Electron shell + electron-builder NSIS config
+├── scripts/                 setup / start / stop / dev / build-installer
+└── data/                    created at runtime: ailop.db, vectors/, uploads/, backups/, exports/
+</code></pre>
+<h2>API overview (all under <code>http://127.0.0.1:8177</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat</td>
+<td><code>POST /api/chat/sessions</code> · <code>GET /api/chat/sessions[/{id}]</code> · <code>PATCH/DELETE /api/chat/sessions/{id}</code> · <code>POST /api/chat/sessions/{id}/messages</code> → <strong>SSE</strong> (<code>status</code>/<code>token</code>/<code>estimate</code>/<code>chart</code>/<code>sources</code>/<code>done</code>/<code>error</code>)</td>
+</tr>
+<tr>
+<td>Estimates</td>
+<td><code>POST /api/estimates</code> (description, target_location_id, factors/preset_id, reference_rate_id, as_of) · <code>GET /api/estimates/recent</code> · <code>GET /api/estimates/reference-search?q=</code> · <code>POST /api/estimates/{calc_id}/correct</code> · <code>GET /api/estimates/training/export</code> (JSONL)</td>
+</tr>
+<tr>
+<td>Imports</td>
+<td><code>POST /api/imports/upload</code> (multipart) → preview with detected dataset + suggested column mapping · <code>GET /api/imports/{id}/preview?sheet=&amp;dataset=</code> · <code>POST /api/imports/commit</code></td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td><code>GET /api/knowledge/documents</code> · <code>DELETE /api/knowledge/documents/{id}</code> · <code>GET /api/knowledge/search?q=&amp;mode=hybrid|semantic|keyword</code></td>
+</tr>
+<tr>
+<td>BOQ categorization</td>
+<td><code>GET /api/boq/status</code> · <code>taxonomies</code> · <code>POST /api/boq/upload</code> (multipart) → sheet + description-column detection · <code>POST /api/boq/jobs</code> · <code>GET /api/boq/jobs[/{id}]</code> · <code>POST /api/boq/jobs/{id}/cancel|retry</code> · <code>DELETE /api/boq/jobs/{id}</code> · <code>GET /api/boq/jobs/{id}/rows?review_only=&amp;q=</code> · <code>PATCH /api/boq/jobs/{id}/rows/{index}</code> · <code>GET /api/boq/jobs/{id}/download</code> (xlsx)</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>GET /api/data/stats</code> · <code>locations</code> · <code>commodities</code> · <code>presets</code> · <code>projects</code> · <code>historical-rates</code> (search/filter/paginate, <code>POST</code> to add) · <code>commodity-indices</code> · <code>labour-costs</code></td>
+</tr>
+<tr>
+<td>Charts</td>
+<td><code>GET /api/charts/commodity-trend?commodity_id=</code> · <code>labour-trend?location_id=</code> · <code>inflation</code> · <code>price-history?q=</code></td>
+</tr>
+<tr>
+<td>Settings</td>
+<td><code>GET/PUT /api/settings</code> · <code>GET /api/settings/llm-status</code> · <code>POST /api/settings/reindex</code> · <code>POST /api/settings/backup</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Loading your own data</h2>
+<p>Go to <strong>Knowledge → Documents &amp; import</strong> and drag a file in. The app reads the column
+headings, guesses what each one is, and shows you its guesses. Nothing is saved until you
+confirm.</p>
+<p>You can import five kinds of file:</p>
+<table>
+<thead>
+<tr>
+<th>What you are importing</th>
+<th>Columns it must have</th>
+<th>Columns it can also use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Historical rates</strong> — past prices you paid</td>
+<td>description, rate</td>
+<td>unit, date, location, currency, project, source</td>
+</tr>
+<tr>
+<td><strong>Commodity indices</strong> — how material prices moved</td>
+<td>commodity, period, index value</td>
+<td>region, source</td>
+</tr>
+<tr>
+<td><strong>Labour costs</strong></td>
+<td>location, category, hourly rate, date</td>
+<td>currency, source</td>
+</tr>
+<tr>
+<td><strong>A BOQ</strong></td>
+<td>description</td>
+<td>code, unit, quantity, rate, amount</td>
+</tr>
+<tr>
+<td><strong>A document</strong> — methodology, specs, notes</td>
+<td>none — the text is read and indexed for search</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Two useful details:</p>
+<ul>
+<li>Messy numbers and dates are handled for you: <code>₹ 6,850.00</code> reads as 6850, a bare <code>2021</code>
+  reads as 1 January 2021, and both <code>15/06/2021</code> and <code>06/15/2021</code> are understood.</li>
+<li>If a BOQ already has prices in it, those can be added to your historical rates
+  automatically, so importing a priced job makes future estimates better.</li>
+</ul>
+<p>Scanned PDFs and photographs need text recognition, which is an extra install:</p>
+<pre><code class="language-powershell">pip install pytesseract Pillow
+winget install UB-Mannheim.TesseractOCR
+</code></pre>
+<h2>How the app learns from you</h2>
+<p>When an estimate is wrong, you can correct it, and that correction is kept.</p>
+<ol>
+<li>Run an estimate. The card shows every factor that went into the price.</li>
+<li>Click <strong>Correct this estimate</strong> and enter the right figure and the reason.</li>
+<li>The correction is saved, and also turned into a training example.</li>
+</ol>
+<p>Once enough corrections have built up, you can retrain the local model on them. The scripts
+are in <code>scripts/finetune/</code> and run in this order:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_dataset.py</code></td>
+<td>Builds training data from your live database, including every correction you have made</td>
+</tr>
+<tr>
+<td><code>train_lora.py</code></td>
+<td>Trains the model. Needs an NVIDIA graphics card with about 4 GB of memory</td>
+</tr>
+<tr>
+<td><code>export_to_ollama.py</code></td>
+<td>Converts the result and registers it with Ollama</td>
+</tr>
+</tbody>
+</table>
+<p>Afterwards, select the new model in <strong>Settings</strong>. See <code>scripts/finetune/README.md</code> for
+details.</p>
+<h2>Working on the code</h2>
+<pre><code class="language-powershell">scripts\dev.ps1                       # live-reloading backend + frontend on localhost:5173
+</code></pre>
+<p>Before committing anything, both of these must pass:</p>
+<pre><code class="language-powershell">backend\.venv\Scripts\python -m pytest backend\app\tests -q   # must be 94 of 94
+cd frontend; npm run build                                    # must have no errors
+</code></pre>
+<p>To check TypeScript without a full build: <code>cd frontend; npx tsc --noEmit</code></p>
+<hr />
+<h2>Measured performance</h2>
+<p>Measured on 2026-08-11. Full write-up and reproduction commands in
+<code>backend/eval/RESULTS.md</code>.</p>
+<blockquote>
+<p><strong>Read this before quoting any number below.</strong> These figures describe the demo
+dataset currently loaded (83 historical rates, 94 unique BOQ descriptions). They are
+real measurements of a small, sparse corpus — not a claim about how the tool performs
+on a production BOQ history. Re-run everything after importing real project data.</p>
+</blockquote>
+<h3>What can and cannot be measured today</h3>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Needs hand-labels?</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pricing accuracy (backtest)</td>
+<td>No — history is its own ground truth</td>
+<td><strong>Measured</strong></td>
+</tr>
+<tr>
+<td>Hallucination, raw and post-guard</td>
+<td>No — extraction is extractive, so support is decidable</td>
+<td><strong>Measured</strong></td>
+</tr>
+<tr>
+<td>Coverage, latency, fallback rate</td>
+<td>No</td>
+<td><strong>Measured</strong></td>
+</tr>
+<tr>
+<td>Extraction correctness (P/R/F1, exact row match)</td>
+<td><strong>Yes</strong></td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Calibration (ECE, Brier)</td>
+<td><strong>Yes</strong></td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Verifier over-rejection</td>
+<td><strong>Yes</strong></td>
+<td>Upper bound only</td>
+</tr>
+</tbody>
+</table>
+<p>The unmeasured rows are blocked on <code>backend/eval/gold_template.csv</code>, which is generated
+and empty. Confidence is not accuracy, and nothing here substitutes for labelling it.</p>
+<h3>Pricing engine — backtest</h3>
+<p>Every priced record is held out and re-priced <strong>as of its own date</strong>, using only records
+that predate it. Without that cut-off the commodity index reads today's values back into
+a historical estimate and the error collapses to meaninglessly good.</p>
+<p>n = 30 usable pairs out of 83 records. <strong>Small sample — indicative only.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAPE</td>
+<td>75.3%</td>
+</tr>
+<tr>
+<td>Median APE</td>
+<td>48.2%</td>
+</tr>
+<tr>
+<td>Mean signed error</td>
+<td>−6.6% (slight under-pricing, no strong bias)</td>
+</tr>
+<tr>
+<td>Within ±20%</td>
+<td>30.0%</td>
+</tr>
+</tbody>
+</table>
+<p>That headline is <strong>retrieval quality, not arithmetic</strong>. Error is almost entirely
+explained by how good the matched precedent was:</p>
+<table>
+<thead>
+<tr>
+<th>Match similarity</th>
+<th>n</th>
+<th>Median APE</th>
+<th>Within ±20%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.45–0.55 (weak)</td>
+<td>20</td>
+<td>70.5%</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>0.55–0.70</td>
+<td>6</td>
+<td>22.7%</td>
+<td>33%</td>
+</tr>
+<tr>
+<td>0.70+ (strong)</td>
+<td>4</td>
+<td><strong>3.9%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The worst cases are the matcher pairing unrelated items — a ₹385/m earthwork record used
+as the precedent for pipes at ₹2,650–4,100/RMT. The formula is fine; it is being fed the
+wrong reference. <strong><code>MIN_MATCH_SCORE = 0.45</code> in <code>engine.py</code> is too permissive</strong> — below
+about 0.55 the estimates are not usable, and raising the floor turns silent bad estimates
+into honest "no match" answers.</p>
+<p>Factor ablation, same 30 items: pinning <strong>TF</strong> to 1.0 worsens median APE from 48.2% to
+58.7%, so the time factor earns its place. Pinning <strong>LF</strong> changes nothing on this dataset,
+because nearly all pairs are same-currency with near-identical labour indices — a property
+of the demo data, not proof LF is useless.</p>
+<p><em>Known limitation:</em> these 30 pairs allow cross-location matching, where
+<code>_avg_labour_rate()</code> uses the <em>latest</em> labour table rather than an as-of snapshot, reading
+present-day wages into a historical estimate. Closing this needs an <code>as_of</code> parameter on
+that function. A strict same-location backtest avoids the leak entirely but yields only
+4 pairs — too few to report.</p>
+<h3>BOQ extraction — what is decidable without labels</h3>
+<p>94 unique descriptions. Every output token should already appear in the source, so "did
+the model invent this?" is decidable by string matching. <code>Unknown</code> and <code>-</code> are treated as
+"no answer" sentinels, not as invented content.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Fields filled /5</th>
+<th>Raw hallucination</th>
+<th>Post-guard</th>
+<th>LLM answered</th>
+<th>s/row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ailop-qwen3 (0.6B fine-tune)</td>
+<td>3.10</td>
+<td><strong>33.0%</strong></td>
+<td><strong>0.0%</strong></td>
+<td>85%</td>
+<td>1.24</td>
+</tr>
+<tr>
+<td>qwen3.5:4b</td>
+<td>2.53</td>
+<td>9.6%</td>
+<td>1.1%</td>
+<td>100%</td>
+<td>4.70</td>
+</tr>
+<tr>
+<td>rules (no LLM)</td>
+<td>2.56</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0%</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The grounding check is doing real work, and this proves it.</strong> The fine-tune invents
+content on a third of rows and none of it reaches the user. "The model invents on 33% of
+rows and the verifier catches all of it" is a far stronger claim than "0% hallucination",
+because it is measured rather than asserted.</p>
+<p>The guard fires hardest on <strong>Work Scope</strong> — 31 of 88 attempted values dropped, against 2
+of 94 for Item. Whether those drops were corrections or collateral damage cannot be known
+without labels; that is the over-rejection number, and it is the strongest argument for
+labelling the gold set.</p>
+<p>Two things worth knowing before the confidence badge goes in front of anyone:</p>
+<ul>
+<li><strong>ailop-qwen3's confidence is effectively binary</strong> — either 0.45 or 1.00, nothing
+  between. 38 rows claim 100% confidence from a model that invents on a third of its raw
+  outputs.</li>
+<li><strong>It fails to return valid JSON on 15% of rows</strong> and silently falls back to the rule
+  engine. qwen3.5:4b has no such failures but is about 4× slower.</li>
+</ul>
+<p>The single post-guard case on qwen3.5 was a paraphrase, not a fabrication — <code>DN200 and
+above</code> where the source said <code>D200 &amp; above</code> — and that row was flagged for review anyway.</p>
+<h3>Running it yourself</h3>
+<pre><code class="language-powershell">cd backend
+.venv\Scripts\python eval\build_backtest.py --scope any --out eval\backtest_any.csv
+.venv\Scripts\python eval\eval_ailop.py pricing --file eval\backtest_any.csv
+.venv\Scripts\python eval\run_extraction.py --model ailop-qwen3:latest --out eval\pred_ailop.csv
+.venv\Scripts\python eval\label_free_report.py eval\pred_ailop.csv
+</code></pre>
+<p>To finish the evaluation: label <code>gold_template.csv</code> (250–400 rows is the defensible size —
+at n=300 a 95% confidence interval around a 90% result is roughly ±3.4 points), have a
+second QS independently label ~50 of the same rows to establish the human agreement
+ceiling, keep a frozen test set separate from anything used to tune prompts, then run
+<code>eval_ailop.py extract</code>.</p>
+<hr />
+<h2>Build status and hand-off notes</h2>
+<blockquote>
+<p>This section is the project's memory.</p>
+<p>If work stops halfway through, read this first. It says what is finished, what is still
+left, and which decisions should not be changed without a good reason. Please keep it
+updated as you go.</p>
+</blockquote>
+<h3>What is already built</h3>
+<p>Everything listed here works and is covered by tests.</p>
+<p><strong>Backend</strong></p>
+<ul>
+<li><strong>Settings</strong> — all configuration lives in <code>app/config.py</code>. Any environment variable
+  starting with <code>AILOP_</code> overrides a setting. For example, <code>AILOP_DATA_DIR</code> moves the
+  database and uploads somewhere else.</li>
+<li><strong>Database</strong> — 20 tables defined in <code>app/db/models.py</code>, using SQLAlchemy on top of
+  SQLite. When the database is empty, <code>seed.py</code> fills it with demo data so the app is
+  useful the moment you start it: 35 historical rates, quarterly commodity index values
+  from 2019 to 2026, labour rates, 5 constraint presets, 7 projects, and a methodology
+  document.</li>
+<li><strong>The pricing engine</strong> — <code>services/estimation/</code>. This is plain arithmetic, not AI. It
+  works out the four factors, multiplies them, and returns the answer together with every
+  number that went into it. Because it is ordinary code, it always gives the same answer
+  for the same input, and it can be tested exactly.</li>
+<li><strong>Search (RAG)</strong> — <code>services/rag/</code>. "RAG" means the app looks up real information before
+  answering, instead of letting the language model guess. Text is turned into number
+  vectors and stored in a small NumPy file. Searching combines keyword matching with
+  vector similarity.</li>
+<li><strong>Local AI</strong> — <code>services/llm/</code>. <code>ollama_client.py</code> talks to Ollama on your machine.
+  <code>orchestrator.py</code> works out what the user is asking for, fetches the facts, runs the
+  engine, and then asks the model to write the explanation.</li>
+<li><strong>File import</strong> — <code>services/ingest/</code>. Reads Excel, CSV, PDF, Word and text files, guesses
+  which column is which, and lets you confirm before anything is saved.</li>
+<li><strong>BOQ categorisation</strong> — <code>services/boq/</code>. Splits messy BOQ descriptions into a structured
+  5-level taxonomy and exports a formatted Excel workbook. Explained in full further down.</li>
+<li><strong>8 API routers</strong>, and FastAPI also serves the built frontend from <code>frontend/dist</code>.</li>
+<li><strong>94 out of 94 tests pass.</strong></li>
+</ul>
+<p><strong>Frontend</strong></p>
+<ul>
+<li>Seven screens: Chat, Estimator, BOQ categorisation, Knowledge, Data, Analytics and
+  Settings.</li>
+<li>A shared design system, so every screen looks the same. Described in full below.</li>
+<li>The build is clean: no TypeScript errors.</li>
+</ul>
+<p><strong>Packaging and extras</strong></p>
+<ul>
+<li>An Electron desktop shell, so the app opens in its own window instead of a browser tab.</li>
+<li>Setup, start, stop, dev and installer scripts in <code>scripts/</code>.</li>
+<li>A local fine-tuning pipeline in <code>scripts/finetune/</code>, which trains a small model on your
+  own corrected estimates.</li>
+<li>Docker support, if you would rather run it in a container.</li>
+</ul>
+<h3>What is still left</h3>
+<p>None of these stop you using the app.</p>
+<ul>
+<li>[ ] <strong>Build the actual installer.</strong> Run <code>scripts\build-installer.ps1</code> on the machine you
+      want to ship from. It was never run during development because it downloads large
+      build tools the first time.</li>
+<li>[ ] <strong>Add an app icon.</strong> Put a <code>.ico</code> file of at least 256x256 at <code>desktop/icon.ico</code>,
+      then add <code>"icon"</code> to the <code>win</code> section of <code>desktop/package.json</code>.</li>
+<li>[ ] <strong>Raise <code>MIN_MATCH_SCORE</code> in <code>services/estimation/engine.py</code>.</strong> The backtest shows
+      median error of 70% below 0.55 similarity against 3.9% above 0.70. At the current
+      0.45 floor, weak matches produce confident nonsense instead of an honest "no match".
+      This is the highest-value fix outstanding.</li>
+<li>[ ] <strong>Pull the embedding model:</strong> <code>ollama pull nomic-embed-text</code>, then
+      <strong>Settings → Reindex</strong>. Without it the vector store falls back to the <code>hashing-v1</code>
+      embedder and semantic search is barely better than keyword matching.</li>
+<li>[ ] <strong>Label <code>backend/eval/gold_template.csv</code></strong> to unlock extraction accuracy and
+      calibration. Until then the only defensible extraction figures are the hallucination
+      pair. See <strong>Measured performance</strong>.</li>
+<li>[ ] <strong>Give <code>_avg_labour_rate()</code> an <code>as_of</code> parameter</strong> so the location factor uses the
+      labour table as it stood on the estimate date. Today it always uses the latest rows,
+      which leaks present-day wages into historical backtests.</li>
+<li>[ ] <strong>Possible future work</strong>, none of it started: encrypting the database, a PIN lock,
+      voice input, reading drawings, BIM support, multiple user accounts, Power BI export.</li>
+</ul>
+<h3>Rules to follow</h3>
+<p>These decisions were made deliberately. Changing one usually breaks something that is not
+obvious, so please read the reason before you change it.</p>
+<h4>1. The AI never invents a number</h4>
+<p>The pricing engine does all the maths. The language model only puts that maths into
+sentences. If the model were allowed to calculate, the app would sometimes produce
+confident but wrong prices, and a quantity surveyor could not defend the figure to a
+client. Keep this split.</p>
+<h4>2. The app must work without any AI installed</h4>
+<p>Ollama is optional. Every feature has a fallback that works without it: chat falls back to
+written templates, and BOQ categorisation falls back to pattern matching. Never write code
+that fails when Ollama is missing. All tests run in this fallback mode, so if you break it,
+the tests will tell you.</p>
+<h4>3. The app must work with no internet</h4>
+<p>There are no API keys, no telemetry and no external services. Fonts are installed as npm
+packages and bundled into the build, never loaded from Google Fonts. If you add a font,
+image or library, bundle it. Losing the internet connection must change nothing.</p>
+<h4>4. Search index</h4>
+<p>Vectors are stored in a hand-written NumPy file at <code>data/vectors/*.npz</code>. This was chosen
+over ChromaDB or FAISS because those need compiled C extensions, which often fail to
+install on Windows. The interface is simple enough to swap later if that ever becomes
+worth it.</p>
+<p>Embeddings use Ollama's <code>nomic-embed-text</code> when it is available, and a simple built-in
+method otherwise. The store remembers which method built it. If the method changes, search
+falls back to keywords only until you rebuild the index from Settings.</p>
+<h4>5. Network and folders</h4>
+<p>The app runs on <strong>port 8177</strong>, on <code>127.0.0.1</code> only, so it is never reachable from the
+network. Data lives in <code>./data</code> unless <code>AILOP_DATA_DIR</code> says otherwise. FastAPI serves the
+built frontend; during development Vite serves it instead and forwards <code>/api</code> calls.</p>
+<h4>6. Data is India-only, in rupees</h4>
+<p>Requested on 2026-07-18. All Ireland and euro data was removed. New records default to
+<code>INR</code>. Units are metric: m3, m2, tonne, m, kg.</p>
+<p>If a historical rate is in a different currency, the app keeps that currency, skips the
+location factor, shows a warning and lowers the confidence. It never converts silently,
+because a hidden conversion is exactly the kind of error nobody catches until it is in a
+tender.</p>
+<h4>7. Column matching</h4>
+<p>When guessing which spreadsheet column is which, score an exact match highest, then a
+whole-word match, then a plain fuzzy ratio. <strong>Never use <code>token_set_ratio</code>.</strong> It scores a
+subset of words as a perfect match, so "Unit" and "Unit Rate" both score 100 and get
+swapped. Similarity uses the raw cosine value clamped at zero, not <code>(cos + 1) / 2</code>.</p>
+<h4>8. Chat behaves like a conversation</h4>
+<p>The orchestrator recognises seven kinds of message: greeting, thanks, about, estimate,
+trend, search, and general. Small talk gets a short reply rather than a wall of text. With
+a model installed, the conversational replies go through it, along with the last 10
+messages and a summary of what is actually in the database.</p>
+<p>There is one thing in <code>ChatView.tsx</code> that looks odd but is deliberate: <code>skipLoadRef</code> stops
+the app reloading the conversation from the server while a reply is still streaming in.
+Without it, the streamed text lands in the wrong message bubble.</p>
+<h4>9. Text recognition (OCR) is optional</h4>
+<p>Scanned PDFs need OCR, which needs two extra installs. When a scanned file arrives without
+OCR installed, the app shows a friendly message explaining what to install rather than
+failing silently.</p>
+<h4>10. Pinned versions</h4>
+<p>Tailwind 3.4 (the classic config style, not v4), React 18, Vite 5, and KaTeX for maths.
+These are pinned because upgrading any of them changes syntax the whole codebase relies on.</p>
+<h3>How to pick the work back up</h3>
+<ol>
+<li>Read this section, then check the list against what is actually in the folders.</li>
+<li><code>scripts\start.bat</code> should start the app straight away.</li>
+<li>Backend tests must pass:
+   <code>backend\.venv\Scripts\python -m pytest backend\app\tests -q</code></li>
+<li>Frontend must build cleanly: <code>cd frontend; npm run build</code></li>
+<li>Update this file as you go.</li>
+</ol>
+<hr />
+<h2>The design system</h2>
+<p>All shared styling lives in one file: <code>frontend/src/index.css</code>, inside <code>@layer components</code>.</p>
+<p><strong>The rule: never write a style in a component file if it belongs in the design system.</strong>
+There used to be an <code>inputCls</code> string copy-pasted into five different files, in four
+slightly different sizes, so no two forms looked the same. If a style is needed twice, put
+it in <code>index.css</code> and give it a name.</p>
+<h3>Ready-made styles</h3>
+<table>
+<thead>
+<tr>
+<th>Style name</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.page</code> <code>.page-body</code> <code>.page-body-narrow</code> <code>.page-body-wide</code></td>
+<td>The page wrapper. Three widths only: narrow for forms, normal for most screens, wide for big tables.</td>
+</tr>
+<tr>
+<td><code>.page-title</code> <code>.page-subtitle</code></td>
+<td>The heading at the top of a screen, and the sentence under it.</td>
+</tr>
+<tr>
+<td><code>.section-heading</code> <code>.section-label</code> <code>.card-title</code> <code>.field-label</code></td>
+<td>Every smaller heading and label.</td>
+</tr>
+<tr>
+<td><code>.field</code> <code>.field-sm</code> <code>.field-group</code></td>
+<td>Every text box, dropdown, text area and search box.</td>
+</tr>
+<tr>
+<td><code>.tab-pill</code> <code>.tab-pill-active</code> <code>.nav-active</code></td>
+<td>Tabs, and the highlighted item in the sidebar.</td>
+</tr>
+<tr>
+<td><code>.btn-primary</code> <code>.btn-ghost</code></td>
+<td>Buttons. Primary is the filled violet one; ghost is the outlined one.</td>
+</tr>
+<tr>
+<td><code>.glass</code> <code>.glass-strong</code> <code>.panel-glass</code> <code>.glass-card</code></td>
+<td>Card and panel backgrounds.</td>
+</tr>
+<tr>
+<td><code>.card-hover</code> <code>.row-hover</code></td>
+<td>Makes a card or table row respond to the mouse.</td>
+</tr>
+<tr>
+<td><code>.table-shell</code> <code>.table-head</code> <code>.table-divider</code></td>
+<td>Tables.</td>
+</tr>
+<tr>
+<td><code>.slider</code></td>
+<td>Range sliders.</td>
+</tr>
+</tbody>
+</table>
+<h3>The four card backgrounds, and when to use each</h3>
+<ul>
+<li><strong><code>.glass</code></strong> — the normal card. Slightly see-through, so the animated background shows
+  faintly through it.</li>
+<li><strong><code>.glass-strong</code></strong> — for tables, charts and numbers. Much less see-through, because text
+  needs to stay sharp and readable.</li>
+<li><strong><code>.panel-glass</code></strong> — for large, mostly empty panels, such as the Estimator's results area
+  before you calculate anything. It adds a soft glow inside the panel. Without it, a big
+  empty box just looks like a hole in the page.</li>
+<li><strong><code>.glass-card</code></strong> — for rows in a list, such as imported documents or past BOQ jobs.
+  Rounded corners, a lit top edge, a shadow underneath, and it lifts slightly on hover.</li>
+</ul>
+<h3>Colours</h3>
+<p>The theme is dark, in the style of Linear and Vercel. The single most important rule:</p>
+<blockquote>
+<p><strong>Backgrounds stay grey. Colour is only used to show state.</strong></p>
+</blockquote>
+<p>Violet means "this is active, selected, focused, or the main action". It is never the
+normal background of a box. An earlier version tinted every input and card violet, and the
+result looked like purple blocks fighting the accent colour instead of a calm interface.</p>
+<p><strong>Background layers</strong>, from darkest to lightest:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Colour</th>
+<th>Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sidebar</td>
+<td><code>#06070A</code></td>
+<td>Darkest, so it sits behind the content</td>
+</tr>
+<tr>
+<td>Page background</td>
+<td><code>#0A0B0F</code></td>
+<td>The main canvas</td>
+</tr>
+<tr>
+<td>Card surface</td>
+<td><code>#101218</code></td>
+<td>Cards and panels</td>
+</tr>
+<tr>
+<td>Raised</td>
+<td><code>#171A21</code></td>
+<td>Hover states and small highlights</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The accent</strong> is a muted violet, <code>#8B7CD8</code>. It is deliberately softer than a standard
+purple so it reads as considered rather than loud.</p>
+<p><strong>Depth comes from shadows, not outlines.</strong> Borders in dark mode are barely visible (5-7%
+white). What makes a card look raised is a shadow underneath plus a 1-pixel lighter line
+along its top edge, which imitates light landing on a real surface.</p>
+<p><strong>Hover and focus animations take 180-250ms.</strong> Faster feels twitchy; slower feels sluggish.</p>
+<p>Two naming things that look like bugs but are not:</p>
+<ul>
+<li>The accent colour is still called <code>coral</code> in <code>tailwind.config.js</code>. It has been the brand
+  colour through three different palettes (coral, then emerald, now violet), and renaming it
+  would mean editing around 200 places for no real benefit. <strong>Read <code>text-coral</code> as "the
+  accent colour".</strong></li>
+<li>Green, amber and red are <em>not</em> brand colours. They mean success, warning and error, and
+  they must stay as they are. The BOQ confidence badge uses all three as a traffic light.</li>
+</ul>
+<h3>Fonts</h3>
+<p>Two fonts, each with a clear job.</p>
+<ul>
+<li><strong>Playfair Display</strong> — an elegant serif, used only for large headings.</li>
+<li><strong>Inter</strong> — a clean sans-serif, used for everything else.</li>
+</ul>
+<p>The split is decided by <strong>size, not by importance</strong>. Playfair has very thin strokes that
+disappear below about 15 pixels, so using it on a small form label would look worse and be
+harder to read, not more elegant.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Font</th>
+<th>Weight</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page title</td>
+<td>Playfair</td>
+<td>800</td>
+<td>34px</td>
+</tr>
+<tr>
+<td>Section heading</td>
+<td>Playfair</td>
+<td>700</td>
+<td>19px</td>
+</tr>
+<tr>
+<td>Card title</td>
+<td>Inter</td>
+<td>600</td>
+<td>14px</td>
+</tr>
+<tr>
+<td>Form label</td>
+<td>Inter</td>
+<td>500</td>
+<td>13px</td>
+</tr>
+<tr>
+<td>Body text</td>
+<td>Inter</td>
+<td>400</td>
+<td>line height 1.6</td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>Inter</td>
+<td>600</td>
+<td>13.5px</td>
+</tr>
+<tr>
+<td>Sidebar items</td>
+<td>Inter</td>
+<td>500</td>
+<td>14px</td>
+</tr>
+</tbody>
+</table>
+<p>Playfair is also used for chat headings and the app name in the sidebar.</p>
+<p><strong>Two things must always stay in Inter, however large they are:</strong> the big animated price on
+the estimate card, and the multiplication signs in the formula beside it. Playfair has no
+fixed-width numbers, so the price visibly jumps around while the counting animation runs.</p>
+<p>Both fonts are installed as npm packages and bundled into the build. Do not swap them for a
+Google Fonts link — the app has to look identical with no internet.</p>
+<h3>Mistakes already made here</h3>
+<p>All three of these actually happened and were fixed. They are easy to repeat.</p>
+<p><strong>1. Do not name a custom style after a Tailwind one.</strong></p>
+<p>A style called <code>.table-row</code> was added for table row borders. Tailwind already has a
+<code>.table-row</code> class that sets <code>display: table-row</code>. Tailwind's own classes always win, so
+every table cell using it was told to behave like a row, and the whole Data table collapsed
+into one item per line.</p>
+<p>It is now called <code>.table-divider</code>. Before adding a new style name, search the built CSS
+file for it and make sure it only appears once.</p>
+<p><strong>2. A <code>dark:</code> style only replaces the <em>same</em> property.</strong></p>
+<p>The <code>.glass</code> card sets <code>background-color</code> to white for light mode. The dark version was
+written using a gradient, which sets <code>background-image</code> instead. Those are two different
+properties, so the white background was never replaced — it just sat underneath the
+gradient. Every card in the app was a white rectangle in dark mode.</p>
+<p>The fix is <code>dark:bg-transparent</code>, which clears the background <em>colour</em> specifically.
+<strong>Do not remove it</strong> from <code>.glass</code> or <code>.panel-glass</code>.</p>
+<p><strong>3. <code>enabled:</code> does not work on links.</strong></p>
+<p>Tailwind's <code>enabled:</code> prefix only matches form elements. <code>.btn-primary</code> is also used on a
+download link in the BOQ screen, so it uses <code>disabled:pointer-events-none</code> instead, which
+works on both.</p>
+<p>Two more things that look wrong but are normal: Tailwind splits a style into two rules when
+you mix <code>@apply</code> with plain CSS, and it writes dark-mode styles as <code>.name:is(.dark *)</code>.
+Also, any style nobody uses is automatically removed from the final build.</p>
+<h3>The moving background</h3>
+<p><code>components/ui/Prism.tsx</code> draws the slow-moving coloured shape behind the whole app, using
+WebGL. It started as the <code>Prism</code> component from React Bits and was rewritten in TypeScript
+with several additions:</p>
+<ul>
+<li>It accepts a <code>className</code>, which the fade mask and the per-screen dimming both need.</li>
+<li>Performance limits — resolution, frame rate and detail can all be capped. This matters
+  because the effect runs constantly behind the entire app.</li>
+<li>It detects when the computer has no real graphics acceleration and falls back to a plain
+  CSS gradient instead of grinding the processor.</li>
+<li>It recovers if the browser takes the graphics context away, and pauses when the window is
+  hidden.</li>
+</ul>
+<p>It also fixes three genuine bugs in the original: a maths overflow that turned the whole
+effect black at high glow settings, a mouse event attached to the wrong object so it never
+fired, and a settings change that rebuilt the entire graphics context every time.</p>
+<p><code>AppBackground.tsx</code> places it behind everything and dims it on information-heavy screens.</p>
+<p><strong>Getting the colour to violet needs two separate steps, and they depend on each other.</strong></p>
+<p>The shader has its own hue setting, but turning it only moves the colour between about 72
+and 184 degrees — yellow-green through to cyan. Violet sits at roughly 265 degrees, so it
+simply cannot be reached that way. The shader is therefore set to its most colourful point
+(184 degrees), and a CSS filter, <code>hue-rotate(85deg)</code>, does the rest, landing at about 268
+degrees.</p>
+<p>Both numbers were worked out by rebuilding the shader's maths in Python and testing values,
+not by guessing. <strong>If you change one, re-check the other.</strong> The plain-CSS fallback turns the
+filter off, because its colours are already correct.</p>
+<hr />
+<h2>Windows: PowerShell script encoding</h2>
+<p><strong>Any <code>.ps1</code> file in <code>scripts/</code> that contains a non-English character must be saved as
+UTF-8 <em>with</em> a BOM.</strong></p>
+<p>Here is why. <code>start.bat</code> runs <code>powershell</code>, which on Windows is version 5.1. When that
+version opens a <code>.ps1</code> file with no BOM, it assumes the old Windows-1252 encoding. A long
+dash then turns into three wrong characters, one of which is a quote mark. That stray quote
+ends a text string in the middle of a line, and the script fails to load at all.</p>
+<p>This quietly broke three scripts — starting the app, first-time setup, and building the
+installer — until BOMs were added on 2026-08-04.</p>
+<p>To check them:</p>
+<pre><code class="language-powershell">Get-ChildItem scripts\*.ps1 | ForEach-Object {
+  $b = [IO.File]::ReadAllBytes($_.FullName)
+  &quot;{0} BOM={1}&quot; -f $_.Name, ($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF)
+}
+</code></pre>
+<p>Every line should say <code>BOM=True</code>.</p>
+<hr />
+<h2>BOQ categorisation</h2>
+<p>Finished and verified on 2026-08-04.</p>
+<h3>What it does</h3>
+<p>You upload a BOQ spreadsheet. The app reads every item description and splits it into five
+separate columns, then gives you back a formatted Excel file.</p>
+<p>For example, this single messy description:</p>
+<blockquote>
+<p>SITC of MS Pipe E350 Grade D150 inclusive of Supports &amp; Fittings</p>
+</blockquote>
+<p>becomes:</p>
+<table>
+<thead>
+<tr>
+<th>Work Scope</th>
+<th>Item</th>
+<th>Macro Specification</th>
+<th>Accessories</th>
+<th>Micro Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SITC</td>
+<td>MS Pipe</td>
+<td>E350 Grade</td>
+<td>Inclusive of Supports &amp; Fittings</td>
+<td>D150</td>
+</tr>
+</tbody>
+</table>
+<p>Doing this by hand across thousands of rows is the job this replaces.</p>
+<h3>How the files fit together</h3>
+<ul>
+<li><strong><code>taxonomy.py</code></strong> — describes the five levels as plain data. This one file drives the AI
+  prompt, the checking, what gets saved, the Excel column headings and the on-screen table.
+  Adding a sixth level means editing this file only.</li>
+<li><strong><code>columns.py</code></strong> — works out which column holds the description. This is harder than it
+  sounds: real spreadsheets often call the serial-number column "Item" and the description
+  column "Particulars". So it scores both the column <em>name</em> and the <em>contents</em>, and says
+  when it is not confident enough to choose for you.</li>
+<li><strong><code>classifier.py</code></strong> — asks the local AI model to split one description, then <strong>checks the
+  answer against the original text</strong>. Any word the model produced that does not appear in
+  the source description is thrown away. Telling a model "do not invent information" is only
+  a request; this makes it a rule. If no model is available, a pattern-matching fallback
+  runs instead, with lower confidence.</li>
+<li><strong><code>runner.py</code></strong> — processes the whole file in the background so the app stays usable.
+  Identical descriptions are only sent to the AI once, which saves a lot because real BOQs
+  repeat lines constantly. Progress is saved as it goes, so stopping or crashing never loses
+  completed work.</li>
+<li><strong><code>excel.py</code></strong> — writes the finished workbook, with three sheets:
+  1. <strong>Categorized BOQ</strong> — your original spreadsheet untouched, with the five new columns
+     added on the right, plus a confidence score and a remarks column. Headings are frozen,
+     filters are switched on, and low-confidence rows are shaded.
+  2. <strong>Needs Review</strong> — only the rows the app was unsure about, so you can work through the
+     exceptions without hunting for them.
+  3. <strong>Summary</strong> — totals, how confidence was spread, and how completely each of the five
+     levels could be filled in.</li>
+</ul>
+<h3>Three things that must not be undone</h3>
+<p><strong>1. Reasoning must be switched off (<code>think=False</code>).</strong></p>
+<p>Qwen3 models "think" before answering. With a short output limit, the whole allowance gets
+used up thinking and the actual answer comes back empty. Switching reasoning off fixes this,
+and is also about ten times faster per row. <code>OllamaClient.chat()</code> handles models that reject
+the setting by retrying without it.</p>
+<p><strong>2. The prompt must include one worked example.</strong></p>
+<p>Adding a single solved example to the prompt raised average confidence from 76 to 94 when
+measured on qwen3:4b. Without it, the model regularly dropped the material grade entirely.
+The example lives in <code>taxonomy.py</code>, so a new taxonomy brings its own.</p>
+<blockquote>
+<p><strong>Do not quote 76 → 94 as an accuracy improvement.</strong> It is the model's <em>self-reported</em>
+confidence, which is not the same thing, and it was measured on the rows the prompt was
+tuned against. Either re-measure it on a frozen test set or describe it as "on the
+tuning set". See <strong>Measured performance</strong> above for what is actually established.</p>
+</blockquote>
+<p><strong>3. Section headings must be skipped.</strong></p>
+<p>A row with text but no unit, quantity or rate is a heading like "CIVIL WORKS", not a priced
+item. Left alone, the AI dutifully categorises it and fills your review list with nonsense.
+The check is deliberately strict — <em>every</em> measurement column must be empty — so that an
+unpriced tender BOQ, which still has units and quantities, keeps all its items.</p>
+<h3>Proof it works</h3>
+<p>Tested against the fine-tuned <code>ailop-qwen3</code> model with a 12-row sectioned BOQ: 3 headings
+correctly skipped, 1 repeated line served from the cache, and
+<code>SITC / MS Pipe / E350 Grade / D150 / Supports &amp; Fittings</code> extracted at 100% confidence.
+The workbook downloaded with all three sheets. 94 of 94 backend tests pass.</p>
+<p>That paragraph is a <em>walkthrough</em>, not evidence: one row at 100% confidence is n = 1, and
+confidence is the model's own opinion of itself. For measured numbers across 94
+descriptions — including the 33% raw → 0% post-guard hallucination result — see
+<strong>Measured performance</strong> above.</p>
+<hr />
+<h2>History</h2>
+<h3>Fine-tuning and Docker (2026-07-05)</h3>
+<p><strong>Fine-tuning.</strong> A small Qwen3-0.6B model was trained on data generated from the live
+database. Training loss fell from 1.83 to 0.19 over two epochs. The result was converted and
+registered with Ollama as <strong><code>ailop-qwen3</code></strong> (639 MB). The 1.7B version also trained fine but
+took about four hours and ran out of memory on a 6 GB graphics card.</p>
+<p>It was checked end to end through the app: greetings get a natural short reply, "what is
+this app about" gets a correct description of this specific app, and estimates are narrated
+with the exact numbers the engine produced.</p>
+<p>To retrain later, run the three scripts in order: <code>generate_dataset.py</code>, <code>train_lora.py</code>,
+then <code>export_to_ollama.py</code>.</p>
+<p><strong>Where the model lives.</strong> <code>ailop-qwen3</code> is installed in the Ollama on your computer.
+Running the app normally with <code>scripts\start.bat</code> picks it up automatically. The Docker
+setup has its own separate Ollama, so the model has to be copied in:</p>
+<pre><code class="language-powershell">docker compose cp scripts/finetune/out/ailop-q8_0.gguf ollama:/tmp/
+Get-Content scripts/finetune/out/Modelfile | docker compose exec -i ollama sh -c 'ollama create ailop-qwen3 -f -'
+</code></pre>
+<p><strong>Docker.</strong> The image builds and runs. The API is published on <code>127.0.0.1</code> only, because it
+has no login by design. Note that the normal app and the container both use port 8177, so
+run one at a time.</p>
+<p><strong>Security check.</strong> A manual review covered cross-site scripting, SQL injection, malicious
+upload filenames, input validation and CORS. All held. One fix was applied: Docker now binds
+the API to localhost only.</p>
+<h3>India-only data (2026-07-18)</h3>
+<p>All Ireland and euro data was removed on request. The seed data became 6 Indian cities, 35
+rupee rates, and Indian projects and suppliers. Every <code>EUR</code> default became <code>INR</code>, and the
+Dublin examples throughout the app became Mumbai. The live database was cleaned out and the
+search index rebuilt.</p>
+<p>Verified afterwards: "RCC M30 grade concrete in Mumbai" returns 8,919.15 INR/m3, which is
+7,480 multiplied by a time factor of 1.1924.</p>
+<h3>Earlier interface versions</h3>
+<p>The interface has been rebuilt three times. The first was a cream and coral theme with serif
+text; then a flat dark theme with an emerald accent; and now the dark violet design
+described above. Older notes mentioning coral, copper, gold or emerald colours are history
+only — none of those colours exist in the code any more.</p>
+    </article>
+    <p class="foot">The source code for AI LoP Assistant is in a private repository and is available on request.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Debi&#x27;s Anatomy — README · Anush Choudhary</title>
+  <meta name="description" content="README for Debi&#x27;s Anatomy, a project by Anush Choudhary. The source code is private." />
+  <script>try{var th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="readme.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html#work">&larr; Back to projects</a>
+      <span class="badge">README &middot; source code private</span>
+    </div>
+    <article class="md">
+<h1>Debi's Anatomy</h1>
+<p>A personal anatomy study companion for Debi: a shared female/male 3D atlas, a local English/Czech textbook tutor, and sourced physiology notes with recall questions.</p>
+<blockquote>
+<p>Hey Debi, I'm here to help you understand anatomy — ask me anything. ❤️</p>
+</blockquote>
+<h2>Run it</h2>
+<p>Requires <strong>Node.js 22.13 or newer</strong> and <strong>Ollama</strong>. The default chat model is <code>qwen3:4b</code>; no API key is needed. Any Ollama model can be selected with <code>ANATOMY_LLM_MODEL</code> — <code>qwen3.5:4b</code> was measured and is <em>not</em> recommended, as it refuses far more answers it should give (why).</p>
+<pre><code class="language-sh">npm ci
+ollama pull qwen3:4b
+npm run ingest
+npm start
+</code></pre>
+<p>Keep Ollama running. Open <strong>http://127.0.0.1:3016/</strong>. <code>npm start</code> runs the frontend and local API together. If the model is already installed, the pull step is unnecessary. For separate terminals, use <code>npm run api</code> and <code>npm run dev</code>.</p>
+<p>Put the supplied <strong>Memorix Anatomy</strong> PDF in the project root, or configure <code>ANATOMY_PDF_PATH</code>. Copy backend/.env.example to a root <code>.env</code> to change defaults. First ingestion downloads a multilingual embedding model and builds a persistent index. Later runs reuse the index; an interrupted ingestion resumes. The PDF, extracted text, and model weights stay out of the browser build and source control. The application does not download or distribute the textbook for you.</p>
+<h2>Explore and study</h2>
+<ul>
+<li>Switch between <strong>Female</strong> and <strong>Male</strong>. The model, structures, search results, source information, and tutor context follow the selection.</li>
+<li>Orbit, zoom, select, isolate, toggle systems, and spread the model into a selectable anatomical inventory.</li>
+<li>Choose <strong>Ask your tutor</strong>, or <strong>Study this with me</strong> after selecting a structure. Ask naturally in English or Czech; language selection is optional.</li>
+<li>Follow source references to actual PDF pages. Ask follow-up questions, request a memory aid, or try a short quiz.</li>
+<li>Open <strong>Study notes</strong> for physiology explanations, original memory aids, and questions with revealable answers. External notes have their own source links and remain separate from Memorix-only chat evidence.</li>
+</ul>
+<p>Conversations are saved in the current browser tab, separately for each anatomy. The chat reset clears the current conversation. Stopping a request prevents a late answer from entering another anatomy session.</p>
+<h2>Model coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th style="text-align: right;">Structures</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adult male — BodyParts3D 4.0</td>
+<td style="text-align: right;">2,234 meshes; 3,432 concepts</td>
+<td>Detailed adult male reference across 15 displayed systems</td>
+</tr>
+<tr>
+<td>Adult female — HRA v1.5 + Visible Human Female muscles</td>
+<td style="text-align: right;">962 meshes; 1,151 concepts</td>
+<td>Female organs, surface, reproductive anatomy, and hip/leg muscles</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The female source is not a complete whole-body dissection.</strong> The Muscles preset shows 90 muscle/tendon pieces: the 16 native HRA pieces plus 74 missing hip and leg muscles from Andreassen et al. (2023). Both native rectus femoris meshes are retained, so each of the 76 lower-limb muscle names appears once. Torso and arm muscles and skull, rib, arm, and foot bone meshes remain absent. There is no separately grouped endocrine model. Its 38 reproductive pieces include ovaries, uterine tubes, uterus, vagina, and supporting structures. Eight pregnancy reference pieces are separately labeled and hidden by default. Missing female anatomy is not filled with relabeled male geometry.</p>
+<p>The interface exposes systems present in each dataset. The tutor can cover topics beyond the 3D meshes when Memorix supplies the evidence. Source geometry, licenses, transformations, and rebuild instructions are in public/ATTRIBUTION.md.</p>
+<h2>Textbook retrieval</h2>
+<p>The backend uses real <strong>LangChain</strong>, <strong>LangGraph</strong>, local multilingual sentence-transformer embeddings, and a <strong>SQLite vector database</strong>. It reads the PDF page by page, splits extracted text with overlap, embeds passages, and preserves page identity.</p>
+<p>Search is hybrid: cosine similarity decides what a passage is about, an in-memory BM25 index decides whether it names the structure that was asked about, and the two rankings are fused. Czech questions are first expanded with the English and Latin terms the book actually prints, because the embedding model does not reliably connect Czech anatomical nouns to an English textbook on its own. On the retrieval diagnostic this moved gold-page recall from 5/8 to <strong>8/8</strong>, and Czech from 1/4 to <strong>4/4</strong>, without regressing any English case.</p>
+<p>The graph resolves the question and language, retrieves passages, grades whether they support an answer, and retries a rewritten query once if needed. It generates a concise answer and checks its factual claims and citations against retrieved evidence. If that check fails, the objection is handed back and the tutor gets one chance to answer more narrowly, facing the same checks again — because discarding a good answer over one clause that reached too far tells Debi nothing was found, which is not true. A second failure returns an explicit no-answer response. Conversation resolves pronouns; it is not factual evidence.</p>
+<p>Memory aids, interesting facts, and quiz explanations follow the same evidence rules. References say <strong>PDF page</strong>, since file page numbers can differ from printed numbers. Diagram-only information is not interpreted by the text retriever. Automated checks reduce unsupported replies; they cannot guarantee that a language model never makes a mistake.</p>
+<p>See backend/README.md for API and index details, and docs/physiology-research.md for the physiology evidence and learning design.</p>
+<h2>Validate</h2>
+<pre><code class="language-sh">npm run check          # TypeScript
+npm run test:atlas     # both 3D datasets
+npm run test:backend   # retrieval, graph routing, grounding checks
+npm run test:chat      # browser/API contract
+npm run build          # production bundle
+</code></pre>
+<p>Atlas validation checks buffers, bounds, concepts, source identity, compressed assets, inventory packing, gestures, and search/inspection contracts for both models. Backend tests cover vector persistence, extraction, hybrid retrieval, Czech term expansion, graph routing, evidence rejection, citations, and conversational behavior.</p>
+<p>Two browser suites and two evaluations go further. They need a running app, and the evaluations need Ollama and the built index:</p>
+<pre><code class="language-sh">npm run test:browser     # atlas, chat UI and mobile layout (fixture chat responses)
+node scripts/browser-muscles-qa.mjs  # female muscle visibility, search, sources and mobile
+npm run test:study       # physiology notes panel
+npm run eval:retrieval   # retrieval quality, no language model involved
+npm run eval:live        # real model, real index, real API, English and Czech
+</code></pre>
+<p><code>eval:live</code> is the only check that exercises the whole tutor end to end; <code>test:browser</code> deliberately serves fixture chat responses so that interface behavior is tested independently of model output. Reports and screenshots are written under <code>work/</code>. Current results are in docs/validation-results.md.</p>
+<h2>Build and deployment</h2>
+<p><code>npm run build</code> creates the static frontend in <code>dist/</code>. The tutor and the study notes are code-split and load the first time they are opened, so looking at the body does not download the chat's Markdown renderer; the largest chunk is three.js at roughly 488 kB (123 kB gzipped). The Vercel configuration can host that frontend, but <strong>a static deployment alone cannot run the local tutor</strong>. Chat needs the Node API, private index/PDF, and running Ollama. The Vite development proxy connects <code>/api</code> to <code>127.0.0.1:3017</code>.</p>
+<p>Servers default to loopback. A remotely accessible version needs a deliberate hosting, authentication, and private-source access setup. Keep the textbook and model cache out of <code>public/</code> and <code>dist/</code>.</p>
+<h3>The published site</h3>
+<p>The atlas is published at <strong>https://anush2712.github.io/debis-anatomy/</strong>. The repository stays private; only the built site is public, served from the <code>gh-pages</code> branch.</p>
+<pre><code class="language-sh">npm run deploy
+</code></pre>
+<p>That builds with the <code>/debis-anatomy/</code> path prefix Pages serves a project site from, then force-pushes <code>dist/</code> to <code>gh-pages</code>. The prefix is supplied through <code>ANATOMY_BASE</code> at build time only, so <code>npm run dev</code> and every Playwright suite continue to serve from <code>/</code>. Model URLs are stored absolute in the generated catalogues and are rebased at fetch time by <code>asset()</code> in app/anatomy.ts, so the catalogues themselves never need rewriting.</p>
+<p><strong>The tutor does not work on the published site</strong>, and this is not a bug to fix there: it needs the Node API, the private index and PDF, and Ollama, none of which exist on static hosting. Debi gets the 3D atlas, search, isolation and the physiology notes; opening the chat says so in English or Czech and links to the local companion at <code>http://127.0.0.1:3016/</code> rather than retrying a request that can never arrive. The hosted page makes no <code>/api</code> request at all — <code>npm run test:local-chat</code> asserts that.</p>
+<h3>Reading it on a phone, away from this computer</h3>
+<p>Not supported, deliberately. The tutor answers from a copyrighted textbook using a model on this machine, and the shortest paths to phone access are all worse than they look: exposing Ollama's port 11434 publishes an unauthenticated model endpoint to the internet, and putting the PDF, the SQLite index or the embeddings anywhere under <code>public/</code> or <code>dist/</code> publishes the textbook itself. Neither is done here, and neither should be added quietly.</p>
+<p>Doing it properly is a different architecture, not a setting: a hosted backend holding the index and inference, HTTPS with a real certificate, authentication so only Debi can ask, access control over the textbook consistent with its licence, and rate limiting. That is a deliberate project with a cost and a threat model — worth discussing on its own terms, not slipped in as a deployment tweak.</p>
+<h2>License</h2>
+<p>Application code uses the MIT License. Both anatomy datasets have separate <strong>CC BY 4.0</strong> terms; retain their attribution. The textbook and linked physiology sources retain their own copyrights and licenses.</p>
+    </article>
+    <p class="foot">The source code for Debi&#x27;s Anatomy is in a private repository and is available on request.</p>
+  </main>
+</body>
+</html>

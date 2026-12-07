@@ -24,6 +24,7 @@ Offline desktop AI agent, built with L&T after their procurement team said they 
 - **Stack:** Python, FastAPI, React, TypeScript, Electron, QLoRA, RAG, Ollama
 - **Highlight:** Hallucinations cut from 33% to 0% · 94 passing tests
 - **Repo:** Private repository · available on request
+- **README:** https://anush2712.github.io/anush-website/projects/ai-lop-assistant.html
 
 ---
 
@@ -41,6 +42,7 @@ Learned networking from scratch in under a week, then built a 3-router lab on FR
 - **Stack:** Python, Docker, Linux, FRRouting, OSPF / BFD, GitHub Actions
 - **Highlight:** BFD cut silent-failure recovery from 33.7 s to 0.81 s, over 40× faster
 - **Repo:** Private repository · available on request
+- **README:** https://anush2712.github.io/anush-website/projects/netguard-lab.html
 
 ---
 
@@ -50,6 +52,7 @@ Interactive female/male 3D anatomy atlas built with three.js — orbit, isolate,
 - **Stack:** React, three.js, RAG, Ollama, Node.js, Vite
 - **Highlight:** Retrieval eval: 8/8 gold pages · MRR 0.26 → 0.76
 - **Repo:** Private repository · available on request
+- **README:** https://anush2712.github.io/anush-website/projects/debis-anatomy.html
 
 ---
 

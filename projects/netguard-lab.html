@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NetGuard Lab — README · Anush Choudhary</title>
+  <meta name="description" content="README for NetGuard Lab, a project by Anush Choudhary. The source code is private." />
+  <script>try{var th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="readme.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html#work">&larr; Back to projects</a>
+      <span class="badge">README &middot; source code private</span>
+    </div>
+    <article class="md">
+<h1>NetGuard: network reliability lab</h1>
+<p>NetGuard is a small lab for one question: <strong>when a network breaks, how long is traffic down,
+and how do you make changes without breaking it yourself?</strong></p>
+<p>Stage 1 (this repo) runs three real routers (FRRouting 10.2, running OSPF) in Docker, breaks the
+network on purpose, measures each outage to within about 20 ms, and shows drift detection,
+safe changes and automatic rollback.</p>
+<pre><code>            r1 (1.1.1.1)
+           /            \
+   10.0.12.0/24      10.0.13.0/24  via switch br13   &lt;- primary path r1 -&gt; r3
+         /                \
+   r2 (2.2.2.2) ---- r3 (3.3.3.3)
+           10.0.23.0/24
+</code></pre>
+<p>Traffic goes from r1 to r3 over the direct link. When that link fails, OSPF has to reroute
+through r2. The r1-r3 link runs through a small virtual switch, so the tests can make it fail
+<strong>silently</strong>: the switch stops forwarding but both routers still see their interface as "up".
+A broken optic or a faulty provider circuit looks like that, and routing finds it the hardest to notice.</p>
+<h2>Results</h2>
+<p>Measured on my laptop (Nov 2026), 3 runs per scenario, with a probe on r1 pinging r3 every 20 ms:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What breaks</th>
+<th>Outage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>link_down</code></td>
+<td>Cable unplugged: the interface goes down</td>
+<td><strong>4 ms</strong></td>
+</tr>
+<tr>
+<td><code>silent_failure</code></td>
+<td>Link stays "up" but drops every packet; default OSPF timers (hello 10 s, dead 40 s)</td>
+<td><strong>33.7 s</strong></td>
+</tr>
+<tr>
+<td><code>silent_failure_bfd</code></td>
+<td>The same silent failure with BFD on (checks every 300 ms, down after 3 misses)</td>
+<td><strong>0.81 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The routers recovered in every run: traffic moved from r1 eth2 (direct) to eth1 (via r2),
+and all 15 health checks passed afterwards.</p>
+<p><strong>What this shows</strong>
+- When a router can <em>see</em> the failure (the interface goes down), OSPF reroutes in milliseconds.
+- When it can't (a silent failure), OSPF only gives up on its neighbour when the 40-second dead
+  timer runs out. The outage was about 34 s rather than 40 s because the timer counts from the last
+  hello received, and hellos arrive every 10 s.
+- BFD cuts that silent-failure outage from <strong>33.7 s to 0.81 s, over 40 times faster</strong>, without
+  making OSPF itself chattier.</p>
+<p>Raw data: <code>results/failure_tests.json</code>. Note: the files in <code>results/</code> are from an earlier run in a
+cloud sandbox (20 ms / 35.2 s / 0.65 s); rerun <code>python3 -m netguard test</code> to regenerate them.</p>
+<h2>Drift detection, safe changes and auto-rollback</h2>
+<p>The intended config of every router lives in Git (<code>lab/configs/&lt;router&gt;/frr.conf</code>).
+<code>python3 -m netguard demo</code> runs three steps:</p>
+<ol>
+<li><strong>Drift:</strong> someone changes the OSPF cost on r2 by hand. NetGuard compares the running config
+   with Git, reports <code>+ ip ospf cost 500</code> on r2, and rolls r2 back to the Git version.</li>
+<li><strong>Good change:</strong> raise the OSPF cost on r1's backup link. All 15 health checks still pass, so the change stays.</li>
+<li><strong>Bad change:</strong> an engineer shuts down the wrong interface on r1. Checks fall from 15 to 14
+   (r1 lost an OSPF neighbour), NetGuard rolls back automatically to the snapshot taken before
+   the change, and the network was healthy again <strong>5.5 s</strong> later.</li>
+</ol>
+<p>Every change follows the same loop:
+<strong>snapshot → apply → health-check → roll back automatically if anything got worse.</strong></p>
+<p>Raw data: <code>results/drift_demo.json</code>.</p>
+<h2>How it works</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lab/deploy.sh</code></td>
+<td>Starts the 3 FRR containers and wires them with virtual cables (veth pairs) and the switch</td>
+</tr>
+<tr>
+<td><code>lab/netguard.clab.yml</code></td>
+<td>The same topology in containerlab format</td>
+</tr>
+<tr>
+<td><code>lab/configs/</code></td>
+<td>The intended router configs; Git is the source of truth</td>
+</tr>
+<tr>
+<td><code>netguard/health.py</code></td>
+<td>15 checks: OSPF neighbours Full, routes to every loopback, ping every loopback</td>
+</tr>
+<tr>
+<td><code>netguard/probe.py</code></td>
+<td>Runs inside r1; sends an ICMP echo every 20 ms and measures the longest gap in replies</td>
+</tr>
+<tr>
+<td><code>netguard/failures.py</code></td>
+<td>The 3 failure scenarios: break, measure, repair, wait for healthy</td>
+</tr>
+<tr>
+<td><code>netguard/drift.py</code></td>
+<td>Compares running config with Git, rolls back with FRR's <code>frr-reload.py</code>, safe changes</td>
+</tr>
+<tr>
+<td><code>.github/workflows/lab.yml</code></td>
+<td>Runs the whole lab on GitHub's servers on every push and uploads the results</td>
+</tr>
+</tbody>
+</table>
+<h2>Run it</h2>
+<p>Any Linux machine with Docker (a GitHub Codespace works):</p>
+<pre><code class="language-bash">docker pull quay.io/frrouting/frr:10.2.1
+sudo lab/deploy.sh up &amp;&amp; sleep 25
+sudo python3 -m netguard health          # 15/15 checks
+sudo python3 -m netguard test --reps 3   # failure tests (about 5 minutes)
+sudo python3 -m netguard demo            # drift + safe change + auto-rollback
+sudo python3 -m netguard evidence        # diagnostic snapshot -&gt; results/evidence.json
+sudo lab/deploy.sh down
+</code></pre>
+<p>On Windows or macOS with Docker Desktop, prefix each command with <code>lab/docker-desktop.sh</code>
+(no <code>sudo</code>), e.g. <code>lab/docker-desktop.sh bash lab/deploy.sh up</code> or
+<code>lab/docker-desktop.sh python3 -m netguard health</code>. It runs the command in a privileged
+helper container that can reach Docker Desktop's VM, where the routers' cables live.</p>
+<p>Log into a router: <code>docker exec -it clab-netguard-r1 vtysh</code>, then try <code>show ip ospf neighbor</code>,
+<code>show ip route</code> or <code>show bfd peers</code>.</p>
+<h2>What's next</h2>
+<ul>
+<li><strong>Stage 2:</strong> grow to two data centres (spine-leaf, BGP inside each, a backbone between them),
+  about 16 routers, and rerun the same failure tests.</li>
+<li><strong>Stage 3:</strong> an AI-assisted diagnosis step. <code>results/evidence.json</code> already collects what an engineer
+  looks at first (neighbours, routes, interfaces, BFD, drift). An LLM reads it and proposes a
+  diagnosis and fix, a human approves, then the change goes through the same
+  snapshot → check → rollback loop. Nothing reaches a router without approval and verification.</li>
+<li>Multi-vendor: add Nokia SR Linux or Arista cEOS nodes and drive them from one intended state.</li>
+</ul>
+    </article>
+    <p class="foot">The source code for NetGuard Lab is in a private repository and is available on request.</p>
+  </main>
+</body>
+</html>

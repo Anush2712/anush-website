@@ -1,0 +1,82 @@
+:root {
+  --bg:        #0a0a0d;
+  --bg-card:   #101014;
+  --bg-alt:    #0d0d11;
+  --text:      #f2efe9;
+  --text-dim:  #8e8e96;
+  --accent:    #d8b98c;
+  --accent-hi: #ecd3a8;
+  --accent-lo: #a87f54;
+  --accent-rgb: 216, 185, 140;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --border:    rgba(242, 239, 233, 0.08);
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'Inter', system-ui, sans-serif;
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── COLOUR THEMES ─────────────────────────────────────────────
+   Pick via the dot switcher on the right edge of the page.
+   01 Champagne (default) — warm gold on neutral ink
+   02 Jade      — celadon green on deep forest ink
+   03 Rose      — dusty rose on warm aubergine ink
+   04 Iris      — soft lavender on cool midnight ink
+   ──────────────────────────────────────────────────────────── */
+
+html[data-theme="jade"] {
+  --bg:        #090d0c;
+  --bg-card:   #0e1412;
+  --bg-alt:    #0b100e;
+  --accent:    #97cfba;
+  --accent-hi: #c6e9da;
+  --accent-lo: #5f9e88;
+  --accent-rgb: 151, 207, 186;
+}
+
+html[data-theme="rose"] {
+  --bg:        #0d0a0a;
+  --bg-card:   #141010;
+  --bg-alt:    #100c0c;
+  --accent:    #dfa49c;
+  --accent-hi: #f3cdc5;
+  --accent-lo: #ad6e66;
+  --accent-rgb: 223, 164, 156;
+}
+
+html[data-theme="iris"] {
+  --bg:        #0a0a11;
+  --bg-card:   #10101b;
+  --bg-alt:    #0d0d15;
+  --accent:    #b4a7ef;
+  --accent-hi: #d2c8fa;
+  --accent-lo: #816fc1;
+  --accent-rgb: 180, 167, 239;
+}
+
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:3rem 16px 6rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.back{color:var(--text);text-decoration:none;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:.25rem}
+.back:hover{color:var(--accent-hi);border-color:var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.35);border-radius:99px;padding:.3rem .8rem}
+.md h1,.md h2,.md h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--text)}
+.md h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 1.2rem}
+.md h2{font-size:1.75rem;margin:3rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.md h3{font-size:1.25rem;margin:2rem 0 .6rem}
+.md h4{font-size:1rem;font-weight:500;margin:1.6rem 0 .5rem}
+.md p,.md li{color:rgba(242,239,233,.82)}
+.md strong{color:var(--text);font-weight:500}
+.md a{color:var(--accent-hi);text-decoration:none;border-bottom:1px solid rgba(var(--accent-rgb),.35)}
+.md a:hover{border-color:var(--accent)}
+.md code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--accent-soft);color:var(--accent-hi);padding:.1em .35em;border-radius:4px}
+.md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;overflow-x:auto;line-height:1.5}
+.md pre code{background:none;color:var(--text);padding:0;font-size:.84rem}
+.md table{display:block;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0;font-size:.9rem}
+.md th,.md td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+.md th{background:var(--bg-card);font-weight:500;color:var(--text)}
+.md blockquote{margin:1.2rem 0;padding:.2rem 1.2rem;border-left:2px solid var(--accent);color:var(--text-dim)}
+.md hr{border:0;border-top:1px solid var(--border);margin:2.5rem 0}
+.md img{max-width:100%}
+.foot{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-dim)}
