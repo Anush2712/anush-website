@@ -23,7 +23,7 @@ Offline desktop AI agent, built with L&T after their procurement team said they 
 
 - **Stack:** Python, FastAPI, React, TypeScript, Electron, QLoRA, RAG, Ollama
 - **Highlight:** Hallucinations cut from 33% to 0% · 94 passing tests
-- **GitHub:** https://github.com/Anush2712/ai-lop-assistant
+- **Repo:** Private repository · available on request
 
 ---
 
@@ -40,7 +40,7 @@ Learned networking from scratch in under a week, then built a 3-router lab on FR
 
 - **Stack:** Python, Docker, Linux, FRRouting, OSPF / BFD, GitHub Actions
 - **Highlight:** BFD cut silent-failure recovery from 33.7 s to 0.81 s, over 40× faster
-- **GitHub:** https://github.com/Anush2712/netguard-lab
+- **Repo:** Private repository · available on request
 
 ---
 
@@ -49,7 +49,7 @@ Interactive female/male 3D anatomy atlas built with three.js — orbit, isolate,
 
 - **Stack:** React, three.js, RAG, Ollama, Node.js, Vite
 - **Highlight:** Retrieval eval: 8/8 gold pages · MRR 0.26 → 0.76
-- **GitHub:** https://github.com/Anush2712/debis-anatomy
+- **Repo:** Private repository · available on request
 
 ---
 
@@ -100,7 +100,7 @@ Microservice-style backend of 8 entity modules with object-oriented design, each
 
 - **Stack:** TypeScript, Node.js, Express v5, PostgreSQL, Redis, JWT, Jest
 - **Highlight:** 8 modules × 5 layers · test-driven with Jest
-- **GitHub:** https://github.com/matiasenrique/Taximize
+- **Repo:** Team repository · private
 
 ---
 
@@ -109,7 +109,7 @@ Production demand-forecasting service for Dublin Bikes. Python ingestion pipelin
 
 - **Stack:** Python, Pandas, scikit-learn, Flask, Time-Series
 - **Highlight:** R² ≈ 0.99 on hold-out test data
-- **GitHub:** https://github.com/xiaoxiajin/Dublin_Bikes
+- **Repo:** Team repository · private
 
 ---
 

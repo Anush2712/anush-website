@@ -913,6 +913,14 @@ strong { font-weight: 500; }
   border-color: var(--accent);
 }
 
+.project-link--private,
+.project-link--private:hover {
+  color: var(--text-dim);
+  border-color: var(--border);
+  opacity: 0.7;
+  cursor: default;
+}
+
 /* ── CERTIFICATIONS ────────────────────────────────────────── */
 #certifications {
   padding: 8rem 3rem;
