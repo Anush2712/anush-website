@@ -4,6 +4,8 @@ Personal portfolio website built with vanilla HTML, CSS, and JavaScript. Feature
 
 Live: **https://anush2712.github.io/anush-website/**
 
+Resume (PDF): **https://anush2712.github.io/anush-website/resume/Anush-Choudhary-Resume.pdf**
+
 ---
 
 ## Projects
