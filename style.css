@@ -911,6 +911,9 @@ strong { font-weight: 500; }
 /* ── PROJECTS ──────────────────────────────────────────────── */
 #work {
   border-top: 1px solid var(--border);
+  /* Project media start 70px to the side until their reveal runs. Clip that
+     here, or phones widen the page and push the fixed nav off screen. */
+  overflow-x: clip;
 }
 
 .work-header {
