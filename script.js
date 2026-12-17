@@ -262,7 +262,11 @@
   function initReveal() {
     var targets = [
       '.section-label',
-      '.resume-viewer',
+      '.resume-eyebrow',
+      '.resume-heading',
+      '.resume-lead',
+      '.resume-actions',
+      '.resume-meta',
       '.about-big',
       '.about-meta-item',
       '.exp-card',
@@ -290,25 +294,6 @@
         });
       });
     });
-
-    // The resume text reveals as one group when the section enters. Readers
-    // scroll the preview itself, not the page, so nothing here may wait on a
-    // later page scroll.
-    var resumeInfo = document.querySelectorAll('.resume-info > *');
-    if (resumeInfo.length) {
-      gsap.from(resumeInfo, {
-        opacity: 0,
-        y: 45,
-        duration: 1.1,
-        stagger: 0.08,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: '#resume',
-          start: 'top 75%',
-          toggleActions: 'play none none none'
-        }
-      });
-    }
   }
 
   /* ── PROJECT ROWS ────────────────────────────────────────── */
