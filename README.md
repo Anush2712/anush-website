@@ -10,11 +10,11 @@ Resume (PDF): **https://anush2712.github.io/anush-website/resume/Anush-Choudhary
 
 ## Projects
 
-### 01 — EMEA Guard · Data Governance & Regulatory Control Platform
-Simulates the internal platform a multinational bank’s EMEA Data Governance team would use across ten jurisdictions. One API call takes an access request (e.g. an employee in Germany requesting customer data held in Ireland) through RBAC validation, approval checks and 20 configurable governance rules, then raises de-duplicated compliance gaps, routes them to the accountable owner with an SLA deadline, and writes a hash-chained audit entry. Every decision stores its full rule trace so it can be explained after the fact.
+### 01 — EMEA Guard · Data & Technology Governance Platform
+Simulates the internal platform a multinational bank’s EMEA governance teams would use, with two modules. **Data governance:** one API call takes an access request (e.g. an employee in Germany requesting customer data held in Ireland) through RBAC validation, approvals and 20 configurable rules, raises de-duplicated compliance gaps with SLA deadlines and writes a hash-chained audit entry. **Technology governance:** runs the technology forums of a fictional EU bank entity and its Irish entities, with agendas, generated meeting packs and minutes, one action log with closure evidence and 30-day escalation, 16 KPIs with Red/Amber/Green status, a project portfolio reconciled to the Finance ledger, DORA (Digital Operational Resilience Act) incident classification with reporting deadlines, and 21 automated record checks that flag discrepancies and raise follow-up actions.
 
-- **Stack:** Python, FastAPI, PostgreSQL, React, TypeScript, Docker, GitHub Actions
-- **Highlight:** 10 jurisdictions · 71 regulatory requirements · 604 automated control assessments
+- **Stack:** Python, FastAPI, PostgreSQL, Pandas, React, TypeScript, Docker, GitHub Actions
+- **Highlight:** 10 jurisdictions · 44 forum meetings · 263 tracked actions · 21 record checks
 - **Live demo:** https://anush2712.github.io/emea-guard/
 - **GitHub:** https://github.com/Anush2712/emea-guard
 
